@@ -4,6 +4,6 @@
 
 - `index.html`：网站本体（纯静态，无构建步骤）
 - `content/guide.md`：全文 Markdown 源稿
-- 部署：Cloudflare Pages，构建命令留空，输出目录 `/`
+- 部署：GitHub Pages（main 分支根目录），在线访问：https://sincalanon.github.io/chuhai-guide/
 
 > 信息更新至 2026 年 12 月。关税、税务与平台政策变化频繁，请以官方最新文件为准。本指南不构成法律或税务建议。
