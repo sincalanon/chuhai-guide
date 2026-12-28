@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>出海指南 国内卖家跨境电商全流程</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      [id] { scroll-margin-top: 24px; }
+      @media (max-width: 899px) { [id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 80px); } }
+
+      /* layout: sidebar + content */
+      .x-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+      @media (min-width: 900px) { .x-layout { grid-template-columns: 236px minmax(0, 1fr); gap: 40px; } }
+
+      /* table of contents */
+      .x-toc { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 0 4px 24px 0; scrollbar-width: thin; }
+      .x-toc__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 5px 5px 16px; margin-bottom: 12px; border-radius: var(--r-pill); color: var(--text-primary-on); font: var(--type-label); box-shadow: var(--hark-shadow); }
+      .x-toc__head, .x-bar { background: var(--fill-primary); }
+      .x-toc__label, .x-bar__now { color: var(--text-primary-on); }
+      .x-toc__tools { display: flex; gap: 6px; }
+      .x-cardlink { display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-close { display: none; }
+      .x-toc ol { list-style: none; margin: 0; padding: 0; }
+      .x-toc a { display: block; padding: 7px 12px; border-radius: var(--r-s); font: var(--type-small); color: var(--text-secondary); text-decoration: none; }
+      .x-toc a:hover { background: var(--hover-wash); color: var(--text-primary); }
+      .x-toc a[aria-current="true"] { background: var(--fill-tertiary); color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-toc .x-sub { display: none; margin: 2px 0 8px 12px; padding-left: 6px; border-left: 1px solid var(--stroke-primary); }
+      .x-toc li.is-open > .x-sub { display: block; }
+      .x-toc .x-sub a { font-size: var(--size-meta); padding: 5px 10px; }
+      .x-toc .x-sub a[aria-current="true"] { background: none; color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-toc .x-note { margin: 16px 12px 0; font: var(--type-caption); color: var(--text-secondary); }
+
+      /* mobile bar + drawer */
+      .x-bar, .x-scrim { display: none; }
+      .x-pillbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      @media (max-width: 899px) {
+        .x-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 30; display: flex; align-items: center; gap: 10px; padding: 5px; border-radius: var(--r-pill); box-shadow: var(--hark-shadow); color: var(--text-primary-on); }
+        .x-pillbtn { min-height: var(--tap); padding: 0 16px; }
+        .x-bar__now { flex: 1; min-width: 0; padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: var(--type-label); }
+        .x-toc { position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; width: min(320px, 86vw); height: 100%; max-height: none; padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 24px; background: var(--fill-primary-on); box-shadow: var(--hark-shadow); transform: translateX(-104%); visibility: hidden; transition: transform var(--dur-quick) var(--ease-out), visibility 0s linear var(--dur-quick); }
+        body.x-open .x-toc { transform: none; visibility: visible; transition: transform var(--dur-quick) var(--ease-out); }
+        body.x-open .x-scrim { display: block; position: fixed; inset: 0; z-index: 45; background: var(--fill-secondary); }
+        .x-close { display: inline-flex; }
+        .x-toc a { display: flex; align-items: center; min-height: var(--tap); }
+        .x-toc .x-sub a { min-height: var(--tap); }
+      }
+
+      /* back to top */
+      .x-top { position: fixed; right: var(--gutter); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 25; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-label); text-decoration: none; box-shadow: var(--hark-shadow); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out); }
+      .x-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+
+      /* policy alert */
+      .x-alert { padding: clamp(20px, 3vw, 32px); border-radius: var(--r-l); background: var(--fill-tertiary); border: 1px solid var(--stroke-system-orange); }
+      .x-alert__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .x-alert__head h2 { font: var(--type-heading); }
+      .x-alert__flag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-tag); }
+      .x-alert__flag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fill-system-orange); }
+      .x-alert ol { list-style: none; margin: 0; padding: 0; counter-reset: x; }
+      .x-alert li { counter-increment: x; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--stroke-secondary); font-size: var(--size-body); line-height: 1.6; }
+      .x-alert li:last-child { border-bottom: 0; padding-bottom: 0; }
+      .x-alert li::before { content: counter(x); width: 26px; height: 26px; margin-top: 1px; display: grid; place-items: center; border-radius: 50%; background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-tag); }
+
+      /* content */
+      .section > .x-h3 { margin-top: clamp(36px, 4vw, 52px); }
+      .x-h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: var(--type-heading); }
+      .x-h4 { font: var(--type-body-strong); }
+      .section > .x-h4 { margin-top: 24px; }
+      .section > .x-h4 + * { margin-top: 10px; }
+      .x-body { line-height: 1.7; }
+      .x-body ul, .x-body ol { margin: 0; padding-left: 1.4em; }
+      .x-body li + li { margin-top: 6px; }
+      .x-body ol ol { margin-top: 6px; }
+      .x-en { font-style: italic; color: var(--text-secondary); }
+      .x-tip { padding: 14px 18px; border-radius: var(--r-m); background: var(--fill-tertiary); max-width: 68ch; line-height: 1.7; }
+
+      /* tables that scroll sideways */
+      .x-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+      .x-scroll table { min-width: 560px; }
+      .x-scroll--m table { min-width: 720px; }
+      .x-scroll--l table { min-width: 900px; }
+      .x-scroll--xl table { min-width: 1160px; }
+      .x-scroll td, .x-scroll th { line-height: 1.55; }
+      .x-scroll tbody th { min-width: 7em; }
+      .x-scroll .link { word-break: break-all; }
+      @media (max-width: 899px) { .x-scroll { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); } }
+
+      /* checklists */
+      .x-check { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+      .x-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fill-primary); cursor: pointer; }
+
+      /* FAQ */
+      .x-faq { border-top: 1px solid var(--stroke-secondary); }
+      .x-faq details { border-bottom: 1px solid var(--stroke-secondary); }
+      .x-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: var(--tap); padding: 12px 0; font: var(--type-body-strong); cursor: pointer; list-style: none; }
+      .x-faq summary::-webkit-details-marker { display: none; }
+      .x-faq summary::after { content: "+"; flex: none; font: var(--type-heading); color: var(--text-secondary); }
+      .x-faq details[open] summary::after { content: "−"; }
+      .x-faq details > p { max-width: 68ch; padding: 0 0 16px; font-size: var(--size-prose); line-height: 1.7; color: var(--text-secondary); }
+
+      /* contents cards */
+      .x-num { font: var(--type-tag); color: var(--text-secondary); margin-bottom: 6px; }
+      .x-cardlink { text-decoration: none; }
+      .x-cardlink:hover { text-decoration: underline; }
+
+      /* investment tier badges (module 11) */
+      .x-tier { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+      .x-tier__l { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-tag); }
+      .x-tier__bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+      .x-tier__bars i { width: 4px; border-radius: 2px; background: var(--stroke-primary); }
+      .x-tier__bars i:nth-child(1) { height: 6px; }
+      .x-tier__bars i:nth-child(2) { height: 9px; }
+      .x-tier__bars i:nth-child(3) { height: 12px; }
+      .x-tier__bars i:nth-child(4) { height: 15px; }
+      .x-tier__bars i.on { background: var(--fill-primary); }
+      .x-tier__name { font: var(--type-label); color: var(--text-primary); white-space: nowrap; }
+      .x-scroll th .x-tier { margin-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <div class="x-bar glass">
+        <button class="x-pillbtn" id="x-menu" type="button" aria-controls="x-toc" aria-expanded="false">☰ 目录</button>
+        <span class="x-bar__now" id="x-now">出海指南 · 2026 版</span>
+      </div>
+
+      <section class="hero">
+        <img class="hero__img" src="hero.jpg" alt="黄昏时分的集装箱港口" />
+        <div class="hero__copy">
+          <p class="hero__eyebrow">出海指南 · 2026 版</p>
+          <h1>国内卖家做跨境电商从 0 到 1 全流程实操手册</h1>
+          <p class="hero__sub">适用中国大陆卖家，把国内货卖到美国、欧洲、东南亚、中东、拉美。</p>
+          <p class="hero__meta">信息更新至 2026 年 12 月，政策以官方最新文件为准 · 所有费用为区间估算</p>
+        </div>
+        <aside class="callout" aria-label="下一步">
+          <p class="callout__head"><span class="hark-mark" data-size="16"></span> 下一步</p>
+          <p class="callout__lead"><strong>照着 30 天快速启动计划做。</strong>四周走完开店、选品、上架和首单。</p>
+          <p class="fineprint">关税、税务、平台规则变化极快，一切以官方最新文件和平台后台公告为准。</p>
+          <a class="btn" href="#plan30">查看 30 天计划</a>
+        </aside>
+      </section>
+
+      <section class="x-alert" id="policy" aria-labelledby="policy-h">
+        <div class="x-alert__head">
+          <span class="x-alert__flag">政策提醒</span>
+          <h2 id="policy-h">2026 必知 5 条政策变化</h2>
+        </div>
+        <ol>
+          <li><div><strong>美国小额豁免（De Minimis，$800）已取消</strong>：中国内地/香港商品自 2025-05-02 起、所有国家自 2025-08-29 起暂停；《大而美法案》将于 <strong>2027-07-01</strong> 正式从法律中删除。所有小包裹都需报关并缴税。美国邮政小包自 2026-07-24 起走新的「邮政非正式报关」流程，涉及第 98/99 章附加关税的邮件自 <strong>2027-01-20</strong> 起需正式报关。</div></li>
+          <li><div><strong>美国对华关税（截至 2026-12）</strong>：IEEPA 关税已于 2026-02-24 停止征收；目前叠加为「基础关税（MFN）+ 301 清单关税 7.5%/25%/50%/100% + 301『强迫劳动』附加 12.5%（2026-07-24 起）」，钢铝、汽车、家具等适用 232 关税。USTR 2026-12 提议再加最高 20%（尚未生效）。中美关税休战已延长至 <strong>2027-07-10</strong>。</div></li>
+          <li><div><strong>欧盟取消 €150 关税豁免</strong>：2026-07-01 起每件（按申报品类行计）征收 <strong>€3 临时关税</strong>，至 2028-07-01 后按正常税则；2026-11-01 起另收每件 <strong>€2「欧盟处理费」（Union handling fee）</strong>，长期有效。</div></li>
+          <li><div><strong>国内「平台涉税信息报送」</strong>：《互联网平台企业涉税信息报送规定》（国务院令第 810 号）2025 年起实施，<strong>境内外平台（含亚马逊、TikTok Shop、Shopee 等）按季度向中国税务机关报送卖家身份与收入</strong>。「做海外站国内看不到」已成为过去。</div></li>
+          <li><div><strong>出口退税利好</strong>：9810 海外仓模式「离境即退税、销售再核算」（税务总局公告 2025 年第 3 号）；2026-01-01 至 2027-12-31 跨境电商出口 6 个月内原状退运商品免征进口税（财政部公告 2026 年第 16 号）；出口增值税政策已与新《增值税法》衔接（财政部 税务总局公告 2026 年第 11 号）。</div></li>
+        </ol>
+      </section>
+
+      <div class="x-layout">
+        <nav class="x-toc" id="x-toc" aria-label="目录">
+          <div class="x-toc__head glass">
+            <span class="x-toc__label">目录</span>
+            <span class="x-toc__tools">
+              <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>
+              <button class="x-pillbtn x-close" id="x-close" type="button" aria-label="关闭目录">关闭</button>
+            </span>
+          </div>
+          <ol>
+            <li><a href="#m1">一、前期准备与认知</a>
+              <ol class="x-sub"><li><a href="#m1-1">1.1 四种出海模式对比</a></li><li><a href="#m1-2">1.2 选品公式与逻辑</a></li><li><a href="#m1-3">1.3 主体选择与注册</a></li><li><a href="#m1-4">1.4 资质与账号准备</a></li></ol></li>
+            <li><a href="#m2">二、平台选择与开店</a>
+              <ol class="x-sub"><li><a href="#m2-1">2.1 主流平台对比表</a></li><li><a href="#m2-2">2.2 各平台开店要点</a></li><li><a href="#m2-3">2.3 多平台策略与起步</a></li></ol></li>
+            <li><a href="#m3">三、选品与供应链</a>
+              <ol class="x-sub"><li><a href="#m3-1">3.1 选品全流程（7 步）</a></li><li><a href="#m3-2">3.2 国内货源渠道</a></li><li><a href="#m3-3">3.3 产品合规与认证</a></li><li><a href="#m3-4">3.4 侵权风险排查</a></li></ol></li>
+            <li><a href="#m4">四、物流与履约</a>
+              <ol class="x-sub"><li><a href="#m4-1">4.1 国际物流方式对比</a></li><li><a href="#m4-2">4.2 头程、清关、尾程</a></li><li><a href="#m4-3">4.3 海外仓选择逻辑</a></li><li><a href="#m4-4">4.4 退货与客服话术</a></li></ol></li>
+            <li><a href="#m5">五、支付、收款与资金</a>
+              <ol class="x-sub"><li><a href="#m5-1">5.1 主流收款方式对比</a></li><li><a href="#m5-2">5.2 汇率、手续费与提现</a></li><li><a href="#m5-3">5.3 资金合规与结汇</a></li></ol></li>
+            <li><a href="#m6">六、税务与合规</a>
+              <ol class="x-sub"><li><a href="#m6-1">6.1 出口退税基本流程</a></li><li><a href="#m6-2">6.2 目标市场税务</a></li><li><a href="#m6-3">6.3 平台税务与申报</a></li><li><a href="#m6-4">6.4 知识产权与政策红线</a></li></ol></li>
+            <li><a href="#m7">七、运营与获客</a>
+              <ol class="x-sub"><li><a href="#m7-1">7.1 平台内流量</a></li><li><a href="#m7-2">7.2 站外引流</a></li><li><a href="#m7-3">7.3 独立站建站与转化</a></li><li><a href="#m7-4">7.4 客户服务体系</a></li></ol></li>
+            <li><a href="#m8">八、工具与系统</a>
+              <ol class="x-sub"><li><a href="#m8-1">8.1 必备工具清单</a></li><li><a href="#m8-2">8.2 低成本起步方案</a></li></ol></li>
+            <li><a href="#m9">九、风险与避坑</a>
+              <ol class="x-sub"><li><a href="#m9-1">9.1 高频风险矩阵</a></li><li><a href="#m9-2">9.2 新手最常踩的 20 个坑</a></li></ol></li>
+            <li><a href="#m10">十、进阶与规模化</a>
+              <ol class="x-sub"><li><a href="#m10-1">10.1 单平台到多平台</a></li><li><a href="#m10-2">10.2 自有供应链</a></li><li><a href="#m10-3">10.3 品牌化</a></li><li><a href="#m10-4">10.4 私域运营</a></li><li><a href="#m10-5">10.5 海外仓布局</a></li><li><a href="#m10-6">10.6 团队搭建与 SOP</a></li></ol></li>
+            <li><a href="#m11">十一、全行业品类指南</a>
+              <ol class="x-sub"><li><a href="#m11-0">11.0 四档投入总览</a></li><li><a href="#m11-1">11.1 A 档：轻投入</a></li><li><a href="#m11-2">11.2 B 档：中投入</a></li><li><a href="#m11-3">11.3 C 档：重投入</a></li><li><a href="#m11-4">11.4 D 档：超重投入</a></li><li><a href="#m11-5">11.5 合规与关税速查</a></li><li><a href="#m11-6">11.6 按资金选档</a></li></ol></li>
+            <li><a href="#plan30">30 天快速启动计划</a></li>
+            <li><a href="#resources">资源汇总</a>
+              <ol class="x-sub"><li><a href="#res-official">官方链接</a></li><li><a href="#res-vendors">服务商类型速查</a></li><li><a href="#res-learn">学习与社群</a></li></ol></li>
+            <li><a href="#glossary">术语表（中英对照）</a></li>
+          </ol>
+          <p class="x-note">信息更新至 2026 年 12 月，政策以官方最新文件为准。</p>
+        </nav>
+        <div class="x-scrim" id="x-scrim"></div>
+
+        <main class="main">
+          <section class="section" id="contents">
+            <div class="head"><h2>目录：11 个模块，加一份 30 天计划</h2><p class="head__sub">按顺序读，或直接跳到你卡住的那一步。</p></div>
+            <div class="cards">
+              <div><p class="x-num">01</p><h3><a class="x-cardlink" href="#m1">前期准备与认知</a></h3><p class="fineprint">出海模式对比 · 选品公式 · 主体注册 · 资质与账号准备</p></div>
+              <div><p class="x-num">02</p><h3><a class="x-cardlink" href="#m2">平台选择与开店</a></h3><p class="fineprint">13 个平台对比 · 各平台开店要点 · 多平台策略</p></div>
+              <div><p class="x-num">03</p><h3><a class="x-cardlink" href="#m3">选品与供应链</a></h3><p class="fineprint">选品 7 步 · 国内货源 · 产品认证 · 侵权排查</p></div>
+              <div><p class="x-num">04</p><h3><a class="x-cardlink" href="#m4">物流与履约</a></h3><p class="fineprint">物流方式对比 · 头程清关尾程 · 海外仓 · 退货与话术</p></div>
+              <div><p class="x-num">05</p><h3><a class="x-cardlink" href="#m5">支付、收款与资金</a></h3><p class="fineprint">收款机构对比 · 提现路径 · 资金合规</p></div>
+              <div><p class="x-num">06</p><h3><a class="x-cardlink" href="#m6">税务与合规</a></h3><p class="fineprint">出口退税 · 目标市场税务 · 申报提醒 · 政策红线</p></div>
+              <div><p class="x-num">07</p><h3><a class="x-cardlink" href="#m7">运营与获客</a></h3><p class="fineprint">Listing 与广告 · 站外引流 · 独立站 · 客服体系</p></div>
+              <div><p class="x-num">08</p><h3><a class="x-cardlink" href="#m8">工具与系统</a></h3><p class="fineprint">必备工具清单 · 月成本 &lt; ¥1000 起步方案</p></div>
+              <div><p class="x-num">09</p><h3><a class="x-cardlink" href="#m9">风险与避坑</a></h3><p class="fineprint">高频风险矩阵 · 新手最常踩的 20 个坑</p></div>
+              <div><p class="x-num">10</p><h3><a class="x-cardlink" href="#m10">进阶与规模化</a></h3><p class="fineprint">多平台 · 供应链 · 品牌 · 私域 · 海外仓 · 团队 SOP</p></div>
+              <div><p class="x-num">11</p><h3><a class="x-cardlink" href="#m11">全行业品类指南</a></h3><p class="fineprint">A/B/C/D 四档投入 · 各档品类与打法 · 合规关税速查 · 按资金选档</p></div>
+              <div><p class="x-num">30 天</p><h3><a class="x-cardlink" href="#plan30">30 天快速启动行动计划</a></h3><p class="fineprint">按天拆分的四周任务与产出</p></div>
+              <div><p class="x-num">资源</p><h3><a class="x-cardlink" href="#resources">资源汇总</a></h3><p class="fineprint">官方链接 · 服务商速查 · 学习与社群</p></div>
+              <div><p class="x-num">术语</p><h3><a class="x-cardlink" href="#glossary">术语表（中英对照）</a></h3><p class="fineprint">FBA、IOR、DDP、ACoS、TRO 等 29 个常用词</p></div>
+            </div>
+          </section>
+
+          <section class="section" id="m1" data-nav="准备">
+            <div class="head"><p class="head__eyebrow">模块一</p><h2>一、前期准备与认知</h2></div>
+
+            <h3 class="x-h3" id="m1-1">1.1 四种出海模式对比</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">模式</th><th scope="col">典型平台</th><th scope="col">卖家负责</th><th scope="col">平台负责</th><th scope="col">启动资金</th><th scope="col">利润空间</th><th scope="col">适合谁</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">平台自运营 <small>第三方卖家 Marketplace</small></th><td>Amazon、eBay、速卖通、Shopee、Lazada、TikTok Shop POP、Walmart、Etsy</td><td>选品、Listing、定价、广告、物流、客服</td><td>流量、支付、部分物流（FBA/FBT）</td><td class="num">5–30 万元</td><td>中高（毛利 25–45%）</td><td>有运营能力的贸易商/工厂</td></tr>
+                <tr><th scope="row">独立站 DTC <small>Direct-to-Consumer</small></th><td>Shopify、Shopline、Shoplazza（店匠）、WooCommerce</td><td>全部：建站、流量、支付、物流、售后</td><td>无</td><td class="num">3–20 万元 <small>主要是广告费</small></td><td>最高（毛利 50–70%，但获客贵）</td><td>有品牌/内容/投放能力</td></tr>
+                <tr><th scope="row">半托管 <small>Semi-managed</small></th><td>Temu 半托管、速卖通 Choice 半托管、TikTok Shop 半托管</td><td>定价、海外仓/本地发货、库存</td><td>流量、运营、售后</td><td class="num">10–50 万元 <small>需海外仓备货</small></td><td>中</td><td>已有海外仓或想快速放量</td></tr>
+                <tr><th scope="row">全托管 <small>Fully-managed</small></th><td>Temu 全托管、SHEIN 自营、速卖通 Choice、TikTok Shop 全托管</td><td>只供货（报价、备货到国内仓）</td><td>定价、运营、物流、售后</td><td class="num">1–10 万元</td><td>低（净利 5–15%，压价狠）</td><td>工厂、有供应链优势的新手</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-tip"><strong>新手建议</strong>：工厂/有货源 → 先全托管跑量摸品；有运营能力 → Amazon 或 TikTok Shop 自运营；有品牌意识和投放预算 → Shopify 独立站 + 平台双线。</p>
+
+            <h3 class="x-h3" id="m1-2">1.2 选品公式与逻辑</h3>
+            <div class="prose x-body"><ul>
+              <li><strong>选品公式</strong>：好品 = 需求稳定（搜索量/趋势）× 竞争可控（头部集中度低、评论壁垒低）× 利润健康（售价 ≥ 采购成本 × 3–4，或净利 ≥ 20%）× 物流友好（轻小、不易碎、非带电或简单带电）× 合规可控（无侵权、认证门槛可接受）。</li>
+              <li><strong>定价速算</strong>：售价 ≈（采购价 + 头程 + 关税 + 尾程/FBA 费）÷（1 − 平台佣金 − 广告占比 − 退货率 − 目标净利率）。</li>
+              <li>示例：采购 ¥20（$2.8）、头程 $0.8、美国关税约 40% 货值 $1.1、FBA 配送 $3.5，佣金 15%、广告 12%、退货 3%、净利 20%，则售价 ≈ $8.2 ÷ 0.50 ≈ <strong>$16.4</strong>，取 $16.99。</li>
+              <li><strong>适合国内货的品类</strong>：家居收纳、厨房小工具、宠物用品、汽配配件、户外露营、3C 配件（非电池类优先）、节日装饰、手工 DIY、服装配饰（注意尺码退货）、美甲美睫工具、园艺。</li>
+              <li><strong>新手避开</strong>：大件重货、易碎品、带锂电池、液体/粉末/膏体、食品、化妆品、医疗器械、儿童玩具（CPSIA 门槛高）、品牌仿款、刀具枪械相关、成人用品、高度季节性商品。</li>
+              <li><strong>数据工具</strong>：Keepa（价格/排名历史）、Jungle Scout、Helium 10、卖家精灵（SellerSprite）、Google Trends、TikTok Creative Center（创意中心）、FastMoss/Kalodata（TikTok 数据）、Shopee/Lazada 后台热搜、EchoTik。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m1-3">1.3 主体选择与注册</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">主体</th><th scope="col">注册时间</th><th scope="col">注册费用</th><th scope="col">适合</th><th scope="col">平台可用性</th><th scope="col">税务特点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">个人 <small>身份证</small></th><td>—</td><td class="num">0</td><td>仅试水</td><td>少数平台/站点允许（如部分 Etsy、eBay 个人账户），大多数主流平台要求营业执照</td><td>风险高，资金和合规受限</td></tr>
+                <tr><th scope="row">个体工商户</th><td>3–7 天</td><td class="num">0–500 元</td><td>小卖家起步</td><td>Amazon、TikTok Shop、Shopee、速卖通等多数接受</td><td>可核定征收（视地区），无法人独立责任</td></tr>
+                <tr class="is-highlight"><th scope="row">有限责任公司 <small>Co., Ltd.</small><span class="dot">推荐</span></th><td>5–15 天</td><td class="num">0–3000 元 <small>代办；另每月代账 200–500 元</small></td><td><strong>推荐</strong>：长期经营</td><td>全部平台</td><td>小规模纳税人增值税 1%（现行优惠，以最新为准）；可升一般纳税人办退税</td></tr>
+                <tr><th scope="row">外贸公司/进出口权</th><td>有限公司基础上办理</td><td class="num">0–2000 元</td><td>需要报关、出口退税</td><td>全部</td><td>一般纳税人 + 出口退（免）税备案可退 9–13%</td></tr>
+                <tr><th scope="row">香港公司</th><td>1–2 周</td><td class="num">3000–8000 港币/年</td><td>收款灵活、部分平台/独立站</td><td>全部</td><td><strong>注意</strong>：无实际经营的空壳香港公司 + 0110 退税会被「实质重于形式」穿透核查，风险高</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">有限公司注册步骤</p>
+            <div class="prose x-body"><ol>
+              <li>核名（当地市场监督管理局线上「一网通办」）；</li>
+              <li>准备材料：法人/股东身份证、注册地址（自有、租赁或园区挂靠，跨境电商综试区园区常有地址和税收支持）、经营范围（加上「货物进出口、技术进出口、互联网销售、日用百货销售」等）；</li>
+              <li>线上提交、电子签名，3–5 个工作日领取营业执照；</li>
+              <li>刻章（公章、财务章、法人章、发票章）；</li>
+              <li>开对公账户（1–2 周，银行开户费 0–1000 元）；</li>
+              <li>税务报到、核定税种、开通电子税务局、申领发票（数电票）；</li>
+              <li>如需报关：在「单一窗口」办理海关进出口货物收发货人备案（原对外贸易经营者备案已取消，现直接海关备案）；</li>
+              <li>如需退税：办理出口退（免）税备案（一般纳税人）。</li>
+            </ol></div>
+
+            <h3 class="x-h3" id="m1-4">1.4 必要资质与账号准备清单</h3>
+            <div class="prose x-body"><ul>
+              <li>营业执照（彩色扫描件，部分平台要求注册满一定时间/未来 45 天内不过期）；</li>
+              <li>法人身份证正反面、法人手机号（不要频繁更换）；</li>
+              <li>对公账户 + 法人个人银行卡；</li>
+              <li>双币/全币信用卡（Visa/Mastercard，用于平台月租扣费，如 Amazon 验证）；</li>
+              <li>独立邮箱（建议 Gmail/Outlook，一店一邮箱）；</li>
+              <li>收款账户：Payoneer、WorldFirst（万里汇）、PingPong、连连国际、Airwallex（空中云汇）等，至少 1 个；</li>
+              <li>PayPal 企业账户（独立站必备）；</li>
+              <li>水电费账单/信用卡账单（Amazon 地址验证可能用到）；</li>
+              <li>干净的网络环境：一店一 IP 一设备，可使用防关联浏览器（紫鸟、AdsPower、VMLogin）或平台允许的官方方式；</li>
+              <li>商标（建议提前注册目标国商标，美国 USPTO 约 $350/类，欧盟 EUIPO €850 起，审查周期 3–12 个月，可先拿受理号）。</li>
+            </ul></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 7</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />确定出海模式（全托管/半托管/自运营/独立站）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确定 1 个主攻市场和 1–2 个主攻平台</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />注册有限公司或个体户，拿到营业执照</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />开好对公账户、准备双币信用卡</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />注册至少 1 个跨境收款账户</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />提交目标市场商标申请（品牌化路线）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />准备好独立邮箱、手机号、网络环境</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>个人能不能做？</summary><p>能试水，但主流平台基本要求营业执照，资金与合规风险大，建议至少办个体户，长期做必须有限公司。</p></details>
+              <details><summary>一个营业执照能开几个店？</summary><p>多数平台一个主体在同一平台/站点只能开一个店，多开被视为关联违规。多店需多主体，并做好环境隔离。</p></details>
+              <details><summary>要不要先注册香港公司？</summary><p>新手不必。内地公司即可开所有主流平台、对接持牌收款机构结汇。香港公司适合有实际海外业务需求时再考虑。</p></details>
+              <details><summary>启动资金最少多少？</summary><p>全托管 1–3 万元可起步；Amazon 自发货/FBA 建议 5–10 万元；独立站建议预留 3–5 万元广告测试费。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m2" data-nav="平台">
+            <div class="head"><p class="head__eyebrow">模块二</p><h2>二、平台选择与开店</h2></div>
+
+            <h3 class="x-h3" id="m2-1">2.1 主流平台对比表</h3>
+            <div class="x-scroll x-scroll--xl"><table>
+              <thead><tr><th scope="col">平台</th><th scope="col">主要市场</th><th scope="col">模式</th><th scope="col">开店费用</th><th scope="col">佣金/交易费（区间）</th><th scope="col">优势</th><th scope="col">劣势</th><th scope="col">新手友好度</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Amazon 亚马逊</th><td>美、欧、日、加、中东、澳</td><td>自运营 + FBA</td><td>专业卖家 $39.99/月（美国站）；个人卖家 $0.99/件</td><td>类目佣金 8–15%（多数 15%）+ FBA 配送费</td><td>流量最大、客单价高、FBA 成熟</td><td>规则严、封号风险、竞争激烈、广告贵</td><td>★★★</td></tr>
+                <tr><th scope="row">Shopify 独立站</th><td>全球</td><td>DTC</td><td>Basic 约 $39/月（年付约 $29）；第三方支付额外 0.5–2%</td><td>Shopify Payments 约 2.9%+$0.30（美国）</td><td>品牌自主、数据私有、利润高</td><td>自己找流量、启动慢</td><td>★★</td></tr>
+                <tr><th scope="row">TikTok Shop</th><td>美、英、东南亚、德法意西、墨西哥、日本、巴西等</td><td>自运营（POP）+ 全托管 + 半托管</td><td>免费入驻</td><td>平台佣金约 6–9%（各站点不同，新店常有减免期）</td><td>内容带货爆发快、达人生态</td><td>规则变动频繁、美国站需本土发货/海外仓</td><td>★★★★</td></tr>
+                <tr><th scope="row">Temu</th><td>美、欧、全球 80+ 国</td><td>全托管 / 半托管</td><td>免费</td><td>全托管按供货价结算，无佣金但压价</td><td>不用运营、出单快</td><td>利润薄、罚款规则多、库存压力</td><td>★★★★★</td></tr>
+                <tr><th scope="row">速卖通 AliExpress</th><td>俄、巴西、西、法、韩、中东</td><td>自运营 + Choice 托管</td><td>部分类目需保证金（¥1–5 万）</td><td>5–8%</td><td>中国卖家熟悉、中文后台</td><td>流量分化，美国弱</td><td>★★★★</td></tr>
+                <tr><th scope="row">eBay</th><td>美、英、德、澳</td><td>自运营</td><td>免费；店铺订阅 $4.95–$2,999/月</td><td>成交费约 12.7–15%（多数类目约 13.6%）</td><td>二手/汽配/收藏强、个人友好</td><td>流量下滑、界面老</td><td>★★★</td></tr>
+                <tr><th scope="row">Shopee 虾皮</th><td>东南亚、台湾、巴西</td><td>自运营 + SIP</td><td>免费（需保证金/新店期）</td><td>佣金约 3–10% + 交易费约 2–3%</td><td>东南亚第一、中文招商、SLS 物流</td><td>客单价低（$5–15）</td><td>★★★★</td></tr>
+                <tr><th scope="row">Lazada</th><td>东南亚 6 国</td><td>自运营</td><td>免费</td><td>佣金约 2–10%</td><td>阿里系、LGS 物流</td><td>规模小于 Shopee</td><td>★★★</td></tr>
+                <tr><th scope="row">Walmart 沃尔玛</th><td>美国、墨西哥、加拿大</td><td>自运营 + WFS</td><td>免费</td><td>6–15%</td><td>竞争小于 Amazon</td><td>准入严（要美国经验/美国仓）</td><td>★★</td></tr>
+                <tr><th scope="row">Etsy</th><td>美、英、欧</td><td>自运营</td><td>上架费 $0.20/件</td><td>交易费 6.5% + 支付 3%+$0.25</td><td>手工/定制/复古溢价高</td><td>限手工原创类</td><td>★★★</td></tr>
+                <tr><th scope="row">Mercado Libre 美客多</th><td>墨西哥、巴西、智利、哥伦比亚</td><td>自运营 + 全托管</td><td>免费（招商入驻）</td><td>约 10–19%</td><td>拉美最大</td><td>税务复杂</td><td>★★★</td></tr>
+                <tr><th scope="row">Noon</th><td>阿联酋、沙特、埃及</td><td>自运营</td><td>免费/少量</td><td>5–15%</td><td>中东本土</td><td>需本地仓/物流</td><td>★★</td></tr>
+                <tr><th scope="row">SHEIN 平台</th><td>全球</td><td>自运营 + 自营供货</td><td>免费</td><td>约 10–20%</td><td>服装流量强</td><td>准入挑选</td><td>★★★</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m2-2">2.2 各平台开店要点</h3>
+            <p class="x-h4">Amazon（以美国站为例）</p>
+            <div class="prose x-body"><ul>
+              <li>条件：营业执照、法人身份证、双币信用卡、收款账户、手机号、邮箱；全球开店招商经理通道审核更快。</li>
+              <li>流程：注册卖家账户 → 填写公司信息 → <strong>视频验证</strong>（与亚马逊员工视频核对证件原件，约 15 分钟）→ 地址验证（明信片验证码或账单）→ 税务信息访谈（W-8BEN-E）→ 完成。</li>
+              <li>时间：1–4 周。</li>
+              <li>审核要点：信息必须完全一致（执照、身份证、信用卡账单名）、不得关联其他账户、IP 环境稳定。</li>
+              <li>类目限制：服装/珠宝/手表/玩具/母婴/食品/个护/汽配等需分类审核或提供发票/认证；Q4 玩具类有节前限制。</li>
+              <li>品牌备案（Brand Registry）：需注册或受理中的商标，解锁 A+ 页面、品牌旗舰店、品牌分析、Vine。</li>
+            </ul></div>
+            <p class="x-h4">TikTok Shop 跨境</p>
+            <div class="prose x-body"><ul>
+              <li>条件：中国内地/香港营业执照、法人身份证、在其他电商平台的经营流水（部分站点要求）、跨境收款账户。</li>
+              <li>美国站：以「本土店/海外仓发货」为主，跨境自发货受限；英国、东南亚可跨境直发。需关注「店铺健康分」、48 小时发货时效、达人合作（联盟 Affiliate）。</li>
+              <li>审核 3–7 个工作日，新店有「新手期」单量限制。</li>
+            </ul></div>
+            <p class="x-h4">Temu</p>
+            <div class="prose x-body"><ul>
+              <li>全托管：卖家中心注册 → 提交营业执照 → 选品报价（平台核价）→ 寄样（部分类目）→ 备货到国内集运仓（广州/义乌等）→ 平台销售。需要准备产品检测报告（如 CPC、CE）和合规标签。</li>
+              <li>半托管：需海外仓库存，本地发货时效 2–5 天。</li>
+              <li>注意：「核价」激烈、质量抽检罚款、延迟发货罚款，务必读懂规则。</li>
+            </ul></div>
+            <div class="prose x-body">
+              <p><strong>速卖通</strong>：营业执照 + 支付宝企业账户实名；部分类目缴纳年度技术服务费/保证金（以后台为准）；Choice 托管门槛低。</p>
+              <p><strong>Shopee</strong>：官方招商「Shopee 跨境卖家注册」，提交执照、近 6 个月其他平台流水（非必须但加快）；新店 3 个月孵化期；使用 SLS 物流发到国内转运仓（深圳/义乌/泉州/上海）。</p>
+              <p><strong>eBay</strong>：可个人或企业注册，新账户有 Selling Limits（销售额度），稳定经营后申请提升；绑定 Payoneer 收款（Managed Payments）。</p>
+              <p><strong>Shopify 独立站</strong>：邮箱注册即可试用；购买域名（$10–20/年）；选主题（免费或 $150–$400 一次性）；配置支付（Shopify Payments 中国卖家不可直接开通，常用 PayPal + Stripe（需香港/海外主体）或 Airwallex、PingPong、Asiabill 等第三方卡收单）。</p>
+            </div>
+
+            <h3 class="x-h3" id="m2-3">2.3 多平台策略与起步建议</h3>
+            <div class="prose x-body"><ol>
+              <li><strong>一个主平台打透再扩张</strong>：前 3–6 个月只做 1 个平台 1 个站点，把 SOP（选品→上架→物流→广告→客服）跑通。</li>
+              <li><strong>一货多平台</strong>：同一款产品在 Amazon 验证后，同步到 Walmart、TikTok Shop、eBay；海外仓库存共享，用 ERP 统一调度。</li>
+              <li><strong>市场组合</strong>：美国（高客单、高竞争）+ 东南亚（低门槛练手）或 欧洲（高客单，VAT 合规成本高）。</li>
+              <li><strong>资源分配</strong>：主平台 70%、测试平台 20%、独立站/品牌 10%。</li>
+            </ol></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 6</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />对比后选定主平台和站点</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />准备平台要求的全部资料，信息一致</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />完成注册、视频验证/审核</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认目标类目是否需审核或认证</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />绑定收款账户、设置税务信息（W-8BEN-E 等）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />阅读平台卖家政策（禁售、知识产权、绩效指标）</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>Amazon 和 TikTok Shop 新手先做哪个？</summary><p>有爆款内容能力或工厂货、价格低于 $30 → TikTok Shop；做标准品、搜索型需求、追求长期稳定 → Amazon。</p></details>
+              <details><summary>视频验证失败怎么办？</summary><p>通常是证件不清、信息不一致或网络问题，按邮件申诉重新预约，准备原件和清晰灯光。</p></details>
+              <details><summary>Temu 全托管真的能赚钱吗？</summary><p>适合有工厂价优势、能接受低净利但高周转的卖家；纯贸易商加价空间小。</p></details>
+              <details><summary>独立站和平台能用同一个营业执照吗？</summary><p>可以，独立站不受平台关联规则约束。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m3" data-nav="选品">
+            <div class="head"><p class="head__eyebrow">模块三</p><h2>三、选品与供应链</h2></div>
+
+            <h3 class="x-h3" id="m3-1">3.1 选品全流程（7 步）</h3>
+            <div class="prose x-body"><ol>
+              <li><strong>定方向</strong>：从自身资源（工厂、产业带、兴趣）出发，列 3–5 个大类。</li>
+              <li><strong>看市场</strong>：用卖家精灵/Jungle Scout 看类目月销量、头部集中度（Top 10 份额 &lt; 60% 较好）、平均评论数（&lt; 500 新手可进）、价格带。</li>
+              <li><strong>看趋势</strong>：Google Trends 看 5 年趋势与季节性；TikTok Creative Center 看热门话题和广告素材。</li>
+              <li><strong>看竞品</strong>：用 Keepa 看价格与 BSR 历史；读差评（1–3 星）找改进点。</li>
+              <li><strong>算利润</strong>：用平台费用计算器（Amazon Revenue Calculator / FBA 费用表）算净利，净利率 ≥ 20%、ROI ≥ 50% 再考虑。</li>
+              <li><strong>查风险</strong>：专利、商标、版权、认证、物流属性（带电/液体/磁性）。</li>
+              <li><strong>小批量测款</strong>：首批 100–300 件或全托管上新，观察 2–4 周点击率、转化率、退货率。</li>
+            </ol></div>
+
+            <h3 class="x-h3" id="m3-2">3.2 国内货源渠道</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">渠道</th><th scope="col">起订量</th><th scope="col">价格</th><th scope="col">适合</th><th scope="col">要点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1688</th><td>1 件起（一件代发）~ 几百件</td><td>中</td><td>新手测款</td><td>选「实力商家/源头工厂/深度验厂」，看回头率、发货时效</td></tr>
+                <tr><th scope="row">义乌国际商贸城/产业带 <small>深圳 3C、广州服装、东莞玩具、宁波小家电、温州鞋、泉州/晋江运动、曹县汉服、阳江刀具</small></th><td>几十~几百件</td><td>低</td><td>小商品、杂货</td><td>实地看样、比价 3 家以上</td></tr>
+                <tr><th scope="row">工厂直采</th><td>500–3000 件</td><td>最低</td><td>已验证爆款</td><td>签合同、约定质检标准与交期</td></tr>
+                <tr><th scope="row">OEM 贴牌 <small>Original Equipment Manufacturer</small></th><td>300–1000 件</td><td>低</td><td>品牌化起步</td><td>自有 Logo、包装、说明书</td></tr>
+                <tr><th scope="row">ODM 设计代工 <small>Original Design Manufacturer</small></th><td>500–3000 件</td><td>中</td><td>差异化产品</td><td>工厂出方案、你选型改良；注意模具费（¥5000–5 万）归属</td></tr>
+                <tr><th scope="row">1688 跨境专供 / 阿里巴巴国际站</th><td>灵活</td><td>中</td><td>跨境专用货盘</td><td>部分支持海外直发</td></tr>
+              </tbody>
+            </table></div>
+            <div class="prose x-body">
+              <p><strong>议价要点</strong>：报出阶梯量（500/1000/3000）、首单接受略高价换长期合作、付款方式 30% 定金 + 70% 验货后付、要求增值税专用发票（退税需要，报价通常含税 +6–13%）。</p>
+            </div>
+            <p class="x-h4">质检（QC, Quality Control）要点</p>
+            <div class="prose x-body"><ul>
+              <li>产前样确认 → 大货抽检（AQL 2.5 标准）→ 包装与标签检查（Made in China、条码 FNSKU、警告语、电池标识）→ 跌落测试（易碎品）。</li>
+              <li>第三方验货：QIMA、SGS、Intertek、BV（必维）、TÜV，单次约 ¥800–2000/人天。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m3-3">3.3 产品合规与认证</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">认证/法规</th><th scope="col">市场</th><th scope="col">适用产品</th><th scope="col">费用区间</th><th scope="col">周期</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CE <small>Conformité Européenne</small></th><td>欧盟</td><td>电子电器、玩具、机械、PPE、医疗等</td><td class="num">¥1000–1 万</td><td>1–3 周</td></tr>
+                <tr><th scope="row">UKCA</th><td>英国</td><td>同 CE（目前英国继续认可 CE 大部分品类，以官方为准）</td><td class="num">¥1000–8000</td><td>1–3 周</td></tr>
+                <tr><th scope="row">FCC <small>Federal Communications Commission</small></th><td>美国</td><td>电子/无线产品</td><td class="num">¥2000–1.5 万</td><td>1–3 周</td></tr>
+                <tr><th scope="row">CPSIA / CPC <small>Children's Product Certificate</small></th><td>美国</td><td>12 岁以下儿童用品</td><td class="num">¥3000–2 万</td><td>2–4 周，需 CPSC 认可实验室</td></tr>
+                <tr><th scope="row">FDA 注册</th><td>美国</td><td>食品、食品接触材料、化妆品（MoCRA 要求设施注册和产品列名）、医疗器械</td><td class="num">注册代理 $300–2000/年</td><td>1–4 周</td></tr>
+                <tr><th scope="row">UL / ETL</th><td>美国</td><td>带电产品、电池、充电器（亚马逊多类目强制）</td><td class="num">¥1–10 万</td><td>1–3 月</td></tr>
+                <tr><th scope="row">UN38.3 + MSDS + 1.2 米跌落</th><td>全球</td><td>锂电池及带电产品运输</td><td class="num">¥3000–1 万</td><td>2–3 周</td></tr>
+                <tr><th scope="row">RoHS / REACH</th><td>欧盟</td><td>电子产品有害物质、化学品</td><td class="num">¥1000–5000</td><td>1–2 周</td></tr>
+                <tr><th scope="row">EPR <small>生产者延伸责任</small></th><td>法国、德国等欧盟国</td><td>包装、电子电器、电池、纺织、家具</td><td class="num">€100–1000+/年/类</td><td>2–6 周</td></tr>
+                <tr><th scope="row">GPSR <small>通用产品安全法规</small></th><td>欧盟（2024-12-13 起）</td><td>所有非食品消费品</td><td class="num">欧盟负责人 €100–500/年</td><td>1–2 周</td></tr>
+                <tr><th scope="row">Prop 65</th><td>美国加州</td><td>含特定化学物质的产品，需警告标签</td><td class="num">检测 ¥1000+</td><td>1 周</td></tr>
+                <tr><th scope="row">SASO / SABER</th><td>沙特</td><td>多数消费品</td><td class="num">$500–3000</td><td>2–4 周</td></tr>
+                <tr><th scope="row">SIRIM / SNI / TISI</th><td>马来西亚/印尼/泰国</td><td>电器、玩具等</td><td>视品类</td><td>2–8 周</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">特殊品类要求</p>
+            <div class="prose x-body"><ul>
+              <li><strong>电池类</strong>：必须 UN38.3、MSDS、运输鉴定书；空运受限，走带电专线或海运；亚马逊需上传危险品（Dangerous Goods）审核资料。</li>
+              <li><strong>化妆品</strong>：美国 MoCRA（化妆品监管现代化法）要求设施注册、产品列名、不良事件报告；欧盟需 CPNP 通报 + 欧盟负责人 + 安全评估报告（CPSR）。</li>
+              <li><strong>食品</strong>：美国 FDA 食品设施注册 + 预先通知（Prior Notice）；欧盟需进口商与卫生证书。<strong>新手强烈不建议</strong>。</li>
+              <li><strong>食品接触材料</strong>（杯、餐具）：美国 FDA 21 CFR、欧盟 LFGB / EU 10/2011。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m3-4">3.4 侵权风险排查方法</h3>
+            <div class="prose x-body"><ol>
+              <li><strong>商标</strong>：查 USPTO 商标库（tmsearch.uspto.gov）、EUIPO TMview、WIPO Global Brand Database；核对标题、图片、包装是否带他人商标词。</li>
+              <li><strong>外观/实用新型专利</strong>：查 Google Patents、USPTO Patent Public Search、EUIPO Design View；外观专利重点比对「整体视觉效果」。</li>
+              <li><strong>版权</strong>：图片、卡通形象、图案、说明书文字、音乐；不要盗用竞品主图。</li>
+              <li><strong>品牌授权</strong>：迪士尼、漫威、NFL、宝可梦等 IP 绝对不碰，除非有书面授权。</li>
+              <li><strong>TRO 风险</strong>：美国伊利诺伊北区法院常见「Schedule A」诉讼，一次冻结数百家店铺资金，起诉方常为图案版权、外观专利持有人。热门图案、节日周边、网红款要格外谨慎。</li>
+              <li><strong>自查工具</strong>：卖家精灵/Helium 10 的侵权检测、律所出具 FTO（Freedom to Operate）报告（¥3000–2 万）。</li>
+            </ol></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 7</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />用至少 2 个数据工具验证需求与竞争</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />计算净利率 ≥ 20%</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />完成商标/专利/版权检索</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认目标市场必需认证并获取报告</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />至少比价 3 家供应商、拿到样品</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认是否能开增值税专票</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />制定 QC 标准与包装标签要求</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>1688 一件代发能直接发海外吗？</summary><p>可以配合货代集运，但时效慢、包装无品牌、退货难，适合测款，不适合长期。</p></details>
+              <details><summary>怎么判断是不是工厂？</summary><p>看营业执照经营范围是否含「生产/制造」、实地或视频验厂、看设备与产线、能否开专票。</p></details>
+              <details><summary>没有认证能卖吗？</summary><p>可以上架但随时被平台下架、海关扣货、被投诉，强制类目必须先做认证。</p></details>
+              <details><summary>被 TRO 了怎么办？</summary><p>立即停售、联系专业律师评估和解或应诉，资金冻结通常需 1–3 个月解除，和解费常见 $3000–2 万。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m4" data-nav="物流">
+            <div class="head"><p class="head__eyebrow">模块四</p><h2>四、物流与履约</h2></div>
+
+            <h3 class="x-h3" id="m4-1">4.1 国际物流方式对比</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">方式</th><th scope="col">时效（中→美）</th><th scope="col">参考费用</th><th scope="col">适合</th><th scope="col">优缺点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">邮政小包/经济专线</th><td>10–25 天</td><td>¥60–120/kg + 挂号费</td><td>低货值轻小件</td><td>便宜但慢；美国取消小额豁免后需缴关税</td></tr>
+                <tr><th scope="row">跨境电商专线 <small>如云途 YunExpress、燕文、递四方 4PX、万邑通</small></th><td>7–15 天</td><td>¥70–130/kg</td><td>主流小包</td><td>性价比高，包税/不包税线路区分清楚</td></tr>
+                <tr><th scope="row">国际快递 <small>DHL、FedEx、UPS</small></th><td>3–7 天</td><td>¥40–80/kg（大货折扣后）</td><td>高货值、样品、急单</td><td>快但贵，偏远附加费</td></tr>
+                <tr><th scope="row">空运 <small>Air Freight 大货</small></th><td>7–12 天（门到仓）</td><td>¥30–60/kg</td><td>FBA 补货</td><td>中速中价</td></tr>
+                <tr><th scope="row">海运快船 <small>美森 Matson、以星 ZIM 快船</small></th><td>18–28 天</td><td>¥10–18/kg</td><td>FBA 头程主力</td><td>稳定</td></tr>
+                <tr><th scope="row">海运普船 <small>整柜 FCL / 拼箱 LCL</small></th><td>30–45 天</td><td>40 尺柜约 $1500–5000（波动大）</td><td>大批量、重货</td><td>最便宜但最慢</td></tr>
+                <tr><th scope="row">中欧班列</th><td>18–25 天</td><td>¥15–25/kg</td><td>欧洲大货</td><td>介于空海之间</td></tr>
+                <tr><th scope="row">海外仓 <small>Overseas Warehouse</small></th><td>本地 2–5 天</td><td>入仓 + 仓储 + 尾程</td><td>跑量款</td><td>体验好，有库存风险</td></tr>
+                <tr><th scope="row">FBA <small>Fulfillment by Amazon</small></th><td>本地 1–2 天</td><td>按尺寸重量计费</td><td>Amazon 卖家</td><td>Prime 标识，费用高，库存限制</td></tr>
+                <tr><th scope="row">一件代发 <small>Dropshipping</small></th><td>7–20 天</td><td>采购价 + 运费</td><td>独立站测款</td><td>零库存，体验差</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m4-2">4.2 头程、清关、尾程拆解</h3>
+            <div class="prose x-body"><ul>
+              <li><strong>头程（First-mile）</strong>：国内工厂 → 国内集货/港口 → 出口报关 → 国际运输 → 目的港。费用：国内提货、报关费（¥150–500/票）、运费、燃油附加、旺季附加（PSS）。</li>
+              <li><strong>清关（Customs Clearance）</strong>：目的国进口申报，需要<strong>进口商（IOR, Importer of Record）</strong>、商业发票、装箱单、HS 编码。费用：清关费（$50–200/票）、关税（Duty）、进口增值税/GST、美国 MPF（0.3464%，最低 $34.58、最高 $670.86）、HMF（海运 0.125%）、查验费（被抽查时 $300–1500+）。</li>
+              <li><strong>尾程（Last-mile）</strong>：目的港提柜 → 海外仓/FBA → 消费者。费用：拆柜、卡车派送、FBA 配送费或 USPS/UPS/FedEx Ground 尾程（$4–15/单）。</li>
+              <li><strong>DDP vs DDU/DAP</strong>：DDP（Delivered Duty Paid，完税后交货/双清包税）由货代代缴税费，省心但要确认货代以谁的名义清关（避免「借抬头」风险）；DAP 由收货人付税。</li>
+              <li><strong>美国关税计算示例（2026-12）</strong>：一款中国产塑料收纳盒货值 $1000，MFN 3.4% + 301 List 3 25% + 301 附加 12.5% ≈ 40.9%，关税约 $409 + MPF。<strong>务必用 HTS 编码到 hts.usitc.gov 查具体税率</strong>。</li>
+              <li><strong>欧盟</strong>：低价值包裹（≤€150）每件 €3 关税 + €2 处理费 + 进口 VAT（IOSS 申报）；&gt;€150 按正常税率。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m4-3">4.3 海外仓选择逻辑</h3>
+            <div class="x-scroll"><table>
+              <thead><tr><th scope="col">类型</th><th scope="col">说明</th><th scope="col">适合</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FBA 仓</th><td>亚马逊自营，仅限 Amazon 订单（可用 MCF 多渠道配送）</td><td>Amazon 主营</td></tr>
+                <tr><th scope="row">平台官方仓</th><td>Walmart WFS、TikTok FBT（Fulfilled by TikTok）、Shopee SLS 本地仓、Mercado Libre Full</td><td>平台内主营</td></tr>
+                <tr><th scope="row">第三方公共海外仓</th><td>谷仓 GoodCang、万邑通 Winit、出口易、递四方、乐歌海外仓、西邮物流等</td><td>多平台、独立站</td></tr>
+                <tr><th scope="row">自建海外仓</th><td>租仓库自己运营</td><td>大卖家、月单量 3 万+</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">选择要点</p>
+            <div class="prose x-body"><ol>
+              <li>仓库位置（美国：美西洛杉矶/安大略 + 美东新泽西/佐治亚，双仓可缩短尾程至 2–3 天）；</li>
+              <li>收费透明度：入库费（$0.3–1/件或 $2–5/箱）、仓储费（$0.3–1/立方英尺/月，长期仓储加价）、出库操作费（$0.5–2/单）、尾程折扣；</li>
+              <li>系统能否对接你的 ERP 和各平台；</li>
+              <li>退货处理能力（换标、质检、重新上架）；</li>
+              <li>赔付条款（丢件、破损）；</li>
+              <li>是否具备 FBA 中转、拦截补货服务。</li>
+            </ol></div>
+
+            <h3 class="x-h3" id="m4-4">4.4 退货处理与客服物流话术</h3>
+            <p class="x-h4">退货策略</p>
+            <div class="prose x-body"><ul>
+              <li>低货值（&lt; $10）：直接退款不退货（Returnless Refund），比退运更划算；</li>
+              <li>中货值：退到海外仓，质检后换标二次销售；</li>
+              <li>高货值/批量滞销：退运国内（享受 2026–2027 跨境电商退运免税政策，需在出口 6 个月内、原状退运、走 1210/9610/9710/9810）。</li>
+              <li>Amazon 退货率高的品类（服装、鞋）在定价中预留 8–15% 退货成本。</li>
+            </ul></div>
+            <p class="x-h4">常用话术（英文模板）</p>
+            <div class="cards">
+              <div><h3>物流延迟</h3><p class="x-en" lang="en">"Hi [Name], thank you for your patience. Your order is on its way and currently in transit at [location]. The latest estimated delivery date is [date]. Here is your tracking number: [xxx]. If it doesn't arrive by then, we'll send a replacement or a full refund right away."</p></div>
+              <div><h3>丢件</h3><p class="x-en" lang="en">"We're so sorry your package hasn't arrived. We've opened an investigation with the carrier and will ship a replacement today at no cost to you."</p></div>
+              <div><h3>退货申请</h3><p class="x-en" lang="en">"We're sorry the item didn't meet your expectations. You can keep the item, and we've issued a full refund to your original payment method. It should appear within 3–5 business days."</p></div>
+              <div><h3>清关缴税（DAP 情况）</h3><p class="x-en" lang="en">"Your parcel is held for import duties by local customs. Please contact the carrier to pay the duty; we will reimburse [amount] once you send us the receipt."</p></div>
+            </div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 6</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />确定头程方式（空/海/快船）并对比 3 家货代报价</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认每个 SKU 的 HS 编码和目的国税率</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认清关主体（IOR）与 DDP 条款</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />带电/液体等特殊属性已走对应渠道</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />选定海外仓或 FBA，测算仓储费</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />制定退货与赔付 SOP、准备客服模板</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>美国取消小额豁免后小包还能做吗？</summary><p>能，但每单都要缴关税，选择「包税专线」或改为海外仓备货模式，并在定价中计入关税。</p></details>
+              <details><summary>货代说「双清包税」是不是最省心？</summary><p>省心但要确认以谁的名义清关、是否如实申报。低报货值被查到，货物和资金都可能受损，卖家也可能被平台追责。</p></details>
+              <details><summary>FBA 库容不够怎么办？</summary><p>用第三方海外仓做缓冲（「海外仓 + FBA 补货」），按 IPI/库容规则分批入仓。</p></details>
+              <details><summary>旺季（Q4）提前多久备货？</summary><p>海运至少提前 90–120 天，FBA 入仓截止通常在 10 月底至 11 月初（以亚马逊公告为准）。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m5" data-nav="收款">
+            <div class="head"><p class="head__eyebrow">模块五</p><h2>五、支付、收款与资金</h2></div>
+
+            <h3 class="x-h3" id="m5-1">5.1 主流收款方式对比</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <caption>费率为公开区间，实际以签约为准，大卖家可谈</caption>
+              <thead><tr><th scope="col">机构</th><th scope="col">适用平台</th><th scope="col">收款费</th><th scope="col">提现/结汇费</th><th scope="col">到账</th><th scope="col">特点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Payoneer 派安盈</th><td>Amazon、Walmart、eBay、Shopee 等全平台</td><td>多数平台入账免费</td><td>约 0.5–1.2%（按量阶梯）</td><td>1–2 个工作日</td><td>全球老牌，多币种，可付款给供应商</td></tr>
+                <tr><th scope="row">WorldFirst 万里汇 <small>蚂蚁集团</small></th><td>Amazon、eBay、Shopee、Lazada、独立站</td><td>免费</td><td>约 0–0.3%（结汇）</td><td>T+0/T+1</td><td>费率低，可付 1688 货款</td></tr>
+                <tr><th scope="row">PingPong</th><td>Amazon、Shopee、Temu、TikTok 等</td><td>免费</td><td>约 0–1%</td><td>T+0</td><td>国内团队、中文服务好、福贸外贸</td></tr>
+                <tr><th scope="row">连连国际 LianLian Global</th><td>多平台、独立站</td><td>免费</td><td>约 0.7% 起</td><td>T+0</td><td>支持多平台、VAT 缴纳</td></tr>
+                <tr><th scope="row">Airwallex 空中云汇</th><td>独立站、Shopify、Amazon</td><td>卡收单约 2.8–3.5%</td><td>约 0.3–0.6%</td><td>T+0/T+1</td><td>独立站收单 + 多币种钱包</td></tr>
+                <tr><th scope="row">PayPal</th><td>独立站、eBay</td><td>约 4.4% + 固定费（跨境）</td><td>提现到国内银行 $35/笔（视政策）或通过连连/PingPong 中转</td><td>3–7 天</td><td>买家信任高，但有 21 天资金冻结、争议偏买家</td></tr>
+                <tr><th scope="row">Stripe</th><td>独立站</td><td>约 2.9% + $0.30（美国）+ 跨境 1–1.5%</td><td>—</td><td>2–7 天</td><td>需海外/香港主体</td></tr>
+                <tr><th scope="row">本地支付</th><td>东南亚 GrabPay、ShopeePay、DANA；拉美 Pix、Boleto、OXXO；中东 Tabby/Tamara（BNPL）；欧洲 Klarna、iDEAL</td><td>2–4%</td><td>—</td><td>视渠道</td><td>独立站转化率提升 10–30%</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m5-2">5.2 汇率、手续费与提现路径</h3>
+            <div class="prose x-body"><ul>
+              <li><strong>总成本 = 收款费 + 汇损（换汇点差）+ 结汇费 + 提现费</strong>。看「综合费率」而非单项费率。</li>
+              <li><strong>提现路径</strong>：
+                <ol>
+                  <li>平台结算 → 收款账户（美元/欧元钱包）；</li>
+                  <li>结汇提现到<strong>对公账户</strong>（需提供店铺资料作为贸易背景）或<strong>法人个人账户</strong>（受个人年度 5 万美元便利化结汇额度限制，需真实贸易背景）；</li>
+                  <li>也可直接用外币余额支付供应商货款、物流费、广告费、VAT。</li>
+                </ol>
+              </li>
+              <li><strong>汇率风险</strong>：人民币汇率波动时可分批结汇、使用收款机构的「锁汇」功能。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m5-3">5.3 资金合规与结汇注意事项</h3>
+            <div class="prose x-body"><ul>
+              <li>必须使用<strong>持牌支付机构</strong>（在国家外汇管理局有跨境电商外汇支付业务备案的机构），不要用地下钱庄、个人代收、USDT 换汇（有刑事风险和冻卡风险）。</li>
+              <li>收款账户名下的资金须有真实贸易背景，保留平台订单、物流单、采购发票，用于银行或税务核查。</li>
+              <li>出口退税要求「按规定收汇」，收汇主体应与出口主体一致或有合规委托关系。</li>
+              <li><strong>平台涉税信息报送后</strong>：平台收入数据季度报送税务局，结汇和申报的收入要与之对应，避免「收入不申报」。</li>
+              <li>资金安全：分散存放（不同收款机构）、及时提现，避免平台冻结（TRO、账户审核）导致全部资金被锁。</li>
+            </ul></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 6</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />开通至少 2 个收款账户（主用 + 备用）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />对比综合费率并谈判费率（月流水 &gt; $5 万可议价）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />绑定对公账户提现路径</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />设置资金分散与定期提现规则</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />保存订单、物流、采购凭证备查</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />独立站配置 PayPal + 信用卡收单 + 本地支付</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>提现到个人卡还是对公？</summary><p>长期合规经营建议对公（方便做账、退税、所得税申报）；个人卡受额度限制且收入难以入账。</p></details>
+              <details><summary>PayPal 资金被冻结 180 天怎么办？</summary><p>提交物流签收证明、发票、退款政策，配合审核；日常保持低纠纷率（&lt; 1%）。</p></details>
+              <details><summary>收款机构倒闭怎么办？</summary><p>选择持牌、规模大的机构，资金不长期滞留。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m6" data-nav="税务">
+            <div class="head"><p class="head__eyebrow">模块六</p><h2>六、税务与合规</h2></div>
+
+            <h3 class="x-h3" id="m6-1">6.1 出口退税（Export Tax Rebate）基本流程</h3>
+            <p class="x-h4">前提条件</p>
+            <div class="prose x-body"><ol>
+              <li>增值税<strong>一般纳税人</strong>，并已办理出口退（免）税备案；</li>
+              <li>取得海关出口报关单（以 0110、9610、9710、9810 等方式报关）；</li>
+              <li>取得<strong>增值税专用发票</strong>（外贸企业）或有进项（生产企业）；</li>
+              <li>按规定<strong>收汇</strong>（或符合不收汇的例外情形）。</li>
+            </ol></div>
+            <p class="x-h4">四种海关监管方式</p>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">代码</th><th scope="col">模式</th><th scope="col">场景</th><th scope="col">退税</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0110 <small>一般贸易</small></th><td>B2B 大宗</td><td>有合同、有买家</td><td>按一般规定退税</td></tr>
+                <tr><th scope="row">9610 <small>跨境电商零售出口</small></th><td>B2C 小包直邮</td><td>速卖通、eBay、独立站直发</td><td>有进项可「清单核放、汇总申报」退税；无票可适用「无票免税」；综试区可按 4% 应税所得率核定征收企业所得税</td></tr>
+                <tr><th scope="row">9710 <small>跨境电商 B2B 直接出口</small></th><td>平台成交、直发境外企业</td><td>阿里国际站订单</td><td>同一般贸易</td></tr>
+                <tr><th scope="row">9810 <small>跨境电商出口海外仓</small></th><td>先备货后销售</td><td>FBA、第三方海外仓</td><td><strong>离境即退税、销售再核算</strong>（申报明细填「海外仓预退」，代码 HWC-YT；核算期至次年 4 月 30 日）</td></tr>
+              </tbody>
+            </table></div>
+            <div class="prose x-body">
+              <p><strong>流程</strong>：采购取得专票 → 报关出口（单一窗口）→ 收汇 → 电子税务局「出口退税」模块申报 → 税务审核 → 退税到账（一类企业约 3 个工作日，一般 10–20 个工作日）。退税率多为 9% 或 13%，部分商品 0%，以「出口退税率文库」为准。</p>
+              <p><strong>禁区</strong>：买单出口、虚开发票、借抬头、空壳香港公司 + 0110 套退税，均属重点稽查对象。</p>
+            </div>
+
+            <h3 class="x-h3" id="m6-2">6.2 目标市场税务简易说明</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">市场</th><th scope="col">税种</th><th scope="col">税率</th><th scope="col">起征/门槛</th><th scope="col">卖家要做什么</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">美国</th><td>销售税（Sales Tax，州级）</td><td class="num">0–约 10% <small>州 + 地方</small></td><td>经济关联（Economic Nexus），多数州 $10 万销售额/年</td><td>Amazon、Walmart、eBay、TikTok Shop 等「市场协助方」平台代扣代缴；独立站需自行评估 Nexus 并注册申报（可用 TaxJar、Avalara）</td></tr>
+                <tr><th scope="row">美国</th><td>所得税</td><td>—</td><td>—</td><td>非美国实体提交 W-8BEN-E；通常无美国所得税义务，除非有美国常设机构</td></tr>
+                <tr><th scope="row">欧盟</th><td>增值税（VAT）</td><td class="num">17–27% <small>德 19%、法 20%、意 22%、西 21%</small></td><td>欧盟内远程销售合计 €10,000；<strong>在欧盟有海外仓/FBA 库存则仓储国必须注册 VAT</strong></td><td>≤€150 进口可用 IOSS；平台视同供应商代扣部分 VAT；仍需按期申报（月/季）；另需 EPR、GPSR</td></tr>
+                <tr><th scope="row">英国</th><td>VAT</td><td class="num">20%</td><td>非英国企业无起征门槛</td><td>≤£135 平台代扣；有英国库存需注册 VAT 并申报（MTD 数字化申报）</td></tr>
+                <tr><th scope="row">加拿大</th><td>GST/HST + PST</td><td class="num">5–15%</td><td>年销售 CAD 3 万</td><td>平台代扣为主；独立站需注册简化 GST</td></tr>
+                <tr><th scope="row">澳大利亚</th><td>GST</td><td class="num">10%</td><td>AUD 7.5 万</td><td>≤AUD 1000 平台代扣</td></tr>
+                <tr><th scope="row">墨西哥</th><td>IVA + 预扣所得税</td><td class="num">16% IVA</td><td>—</td><td>平台预扣，需 RFC 税号</td></tr>
+                <tr><th scope="row">沙特/阿联酋</th><td>VAT</td><td class="num">15% / 5%</td><td>—</td><td>本地仓需注册</td></tr>
+                <tr><th scope="row">东南亚</th><td>各国 VAT/GST（新加坡 9%、马来 SST、印尼 11–12%、泰国 7%、菲律宾 12%）</td><td>—</td><td>—</td><td>多由平台代扣，跨境卖家关注平台公告</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m6-3">6.3 平台税务政策与申报提醒</h3>
+            <div class="prose x-body"><ul>
+              <li><strong>中国境内</strong>：平台涉税信息按季报送（每季度结束次月），需如实申报增值税和企业所得税（小微企业所得税优惠政策以最新为准）。</li>
+              <li><strong>Amazon</strong>：美国销售税代扣；欧洲站必须提交有效 VAT 号，否则可能冻结；W-8BEN-E 税务访谈。</li>
+              <li><strong>TikTok Shop / Temu</strong>：按各站点代扣代缴规则；全托管模式下卖家是对平台的出口销售，国内按出口处理。</li>
+              <li><strong>年度提醒</strong>：每年 1 月更新税务信息、每季度核对平台报送收入与自身申报是否一致、每年 4 月 30 日前完成 9810 预退税核算。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m6-4">6.4 知识产权与平台政策红线</h3>
+            <div class="prose x-body"><ul>
+              <li>售卖侵权/假冒商品 → 永久封号 + 资金冻结 + 诉讼；</li>
+              <li>刷单、操纵评论（送测、返现求好评、修改评论）→ Amazon 严打；</li>
+              <li>关联账户（多账户共用信息）→ 全部封停；</li>
+              <li>虚假发货、上传无效追踪号；</li>
+              <li>违禁品与限售品（武器配件、药品、CBD、电子烟、仿真枪、某些磁铁玩具）；</li>
+              <li>价格欺诈（虚高划线价）、标题堆砌关键词；</li>
+              <li>欧盟 GPSR 缺少欧盟负责人信息 → 下架。</li>
+            </ul></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 7</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认企业纳税人身份（小规模/一般纳税人）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />办理出口退（免）税备案（如需退税）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />选定报关方式（9610/9810/0110）并与货代确认</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />欧洲：注册仓储国 VAT、IOSS、EPR、GPSR 欧盟负责人</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />美国：独立站评估销售税 Nexus</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />每季度核对平台报送数据与自身申报</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />读一遍平台知识产权与禁售政策</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>小规模纳税人能退税吗？</summary><p>不能退税，但出口可享免税（免征增值税）。想退税需转一般纳税人。</p></details>
+              <details><summary>没有专票的货怎么出口？</summary><p>9610 模式符合条件可适用「无票免税」；不要买发票。</p></details>
+              <details><summary>欧洲站不注册 VAT 能卖吗？</summary><p>仅跨境直发且未在欧盟存货时风险较低（平台代扣），但用了 FBA 欧洲仓就必须注册。</p></details>
+              <details><summary>平台报送信息会不会被追缴税款？</summary><p>报送后税务局会比对，长期少申报可能收到提醒、需更正申报，拒不改正会被依法处理。建议尽早规范。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m7" data-nav="运营">
+            <div class="head"><p class="head__eyebrow">模块七</p><h2>七、运营与获客</h2></div>
+
+            <h3 class="x-h3" id="m7-1">7.1 平台内流量</h3>
+            <p class="x-h4">Listing 优化（以 Amazon 为例）</p>
+            <div class="prose x-body"><ul>
+              <li>标题（Title）：品牌 + 核心关键词 + 主要卖点 + 规格/数量，≤ 200 字符（多数类目建议 ≤ 80 字符移动端可见）；</li>
+              <li>五点描述（Bullet Points）：每条一个卖点，以利益开头（Benefit first），含长尾关键词；</li>
+              <li>主图：纯白底 RGB(255,255,255)、产品占 85%、≥ 1000×1000 像素；副图 6 张：场景图、尺寸图、细节图、对比图、包装图、信息图；</li>
+              <li>A+ 页面（品牌备案后）：可提升转化 3–10%；</li>
+              <li>后台搜索词（Search Terms）：≤ 249 字节，不重复标题词、不用竞品品牌；</li>
+              <li>视频：主图视频提升转化。</li>
+            </ul></div>
+            <div class="prose x-body">
+              <p><strong>关键词研究</strong>：卖家精灵反查竞品 ASIN、Amazon 搜索框下拉、品牌分析 ABA（Amazon Brand Analytics）、Helium 10 Cerebro。</p>
+            </div>
+            <p class="x-h4">广告（PPC, Pay-Per-Click）</p>
+            <div class="prose x-body"><ul>
+              <li>类型：SP 商品推广（Sponsored Products）、SB 品牌推广、SD 展示推广；</li>
+              <li>新品打法：自动广告（跑词 2 周）→ 提取高转化词开手动精准/词组 → 否定无效词；</li>
+              <li>指标：ACoS（广告销售成本比）目标 ≤ 毛利率；TACoS（总广告占比）控制在 8–15%；新品期可接受 ACoS 40–60%；</li>
+              <li>预算：新品每天 $20–50/ASIN 起。</li>
+            </ul></div>
+            <p class="x-h4">评价（Reviews）</p>
+            <div class="prose x-body"><ul>
+              <li>合规方式：Amazon Vine（品牌卖家，最多 30 个评论，费用约 $200/父 ASIN，以最新为准）、「请求评论」按钮（Request a Review）、包装内说明卡（不得诱导好评）；</li>
+              <li>禁止：返现、送测换好评、亲友刷单。</li>
+            </ul></div>
+            <div class="prose x-body">
+              <p><strong>其他平台</strong>：TikTok Shop 靠短视频 + 直播 + 达人联盟（佣金 10–30%）；Temu 靠核价和活动报名；Shopee 靠站内广告 + 闪购 + 优惠券 + 免运活动。</p>
+            </div>
+
+            <h3 class="x-h3" id="m7-2">7.2 站外引流</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">渠道</th><th scope="col">适合</th><th scope="col">起步预算</th><th scope="col">要点</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Google Ads <small>搜索、购物 Shopping、PMax</small></th><td>独立站、Amazon 站外</td><td class="num">$20–50/天</td><td>先跑购物广告 + 品牌词；绑定 Merchant Center</td></tr>
+                <tr><th scope="row">Meta 广告 <small>Facebook/Instagram</small></th><td>独立站冲动消费品</td><td class="num">$30–100/天</td><td>3–5 套素材测试；像素 + CAPI 转化 API 埋点</td></tr>
+                <tr><th scope="row">TikTok Ads</th><td>年轻群体、视觉化产品</td><td class="num">$50/天 <small>单广告组最低 $20</small></td><td>原生 UGC 风格素材，前 3 秒抓眼球</td></tr>
+                <tr><th scope="row">SEO 搜索引擎优化</th><td>独立站长期</td><td>内容成本</td><td>博客、产品页结构化数据、外链；3–6 个月见效</td></tr>
+                <tr><th scope="row">红人营销 <small>KOL/KOC, Influencer</small></th><td>新品冷启动</td><td class="num">$50–2000/位 <small>微型红人 1–10 万粉</small></td><td>平台：TikTok Creator Marketplace、Collabstr、Upfluence、Modash；给样品 + 佣金</td></tr>
+                <tr><th scope="row">联盟营销 <small>Affiliate</small></th><td>稳定获客</td><td>按佣金 5–20%</td><td>Amazon Attribution + Brand Referral Bonus（站外引流返佣约 10%）；独立站用 ShareASale、Impact、GoAffPro</td></tr>
+                <tr><th scope="row">社媒内容</th><td>品牌积累</td><td>人力</td><td>Pinterest（家居/手工强）、YouTube Shorts、Reddit</td></tr>
+                <tr><th scope="row">邮件营销 <small>EDM</small></th><td>复购</td><td class="num">$0–100/月</td><td>Klaviyo、Omnisend；弃购挽回、新客欢迎流</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m7-3">7.3 独立站建站与转化优化</h3>
+            <p class="x-h4">建站步骤</p>
+            <div class="prose x-body"><ol>
+              <li>注册 Shopify（可 3 天试用 + 首月低价）；</li>
+              <li>购买域名（Shopify 内或 Namecheap/Cloudflare）；</li>
+              <li>选主题（Dawn 免费；付费主题 $150–400）；</li>
+              <li>必备页面：首页、产品页、关于我们、联系我们、FAQ、隐私政策、退换货政策、运输政策、服务条款；</li>
+              <li>支付：PayPal + 信用卡收单（Airwallex/PingPong/Stripe）+ 本地支付；</li>
+              <li>物流设置：运费模板、免运门槛；</li>
+              <li>安装 App：评价（Judge.me、Loox）、邮件（Klaviyo）、追踪（Track123、ParcelPanel）、翻译与多币种；</li>
+              <li>埋点：GA4、Meta Pixel + CAPI、TikTok Pixel、Google Ads 转化；</li>
+              <li>合规：Cookie 同意横幅（欧洲 GDPR）、无障碍访问。</li>
+            </ol></div>
+            <p class="x-h4">转化率优化（CRO, Conversion Rate Optimization）</p>
+            <div class="prose x-body"><ul>
+              <li>行业平均转化率 1–3%；</li>
+              <li>首屏：清晰价值主张 + 主图 + 价格 + 加购按钮；</li>
+              <li>信任要素：真实评价与照片、退换货保证、安全支付徽章、物流时效说明；</li>
+              <li>提速：页面加载 &lt; 3 秒、图片 WebP 压缩、减少 App；</li>
+              <li>结账：一页结账、Shop Pay/Apple Pay/PayPal 快捷支付；</li>
+              <li>客单价提升：捆绑销售、满额免运、加购推荐；</li>
+              <li>弃购挽回邮件：1 小时、24 小时、72 小时三封。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m7-4">7.4 客户服务体系</h3>
+            <div class="prose x-body"><ul>
+              <li><strong>时差覆盖</strong>：美国客户 vs 北京时间相差 12–16 小时；设置 24 小时内回复 SLA（Amazon 要求 24 小时内回复买家消息）；用自动回复 + 早晚班或海外兼职客服。</li>
+              <li><strong>工具</strong>：Gorgias、Zendesk、Freshdesk、Tidio、平台站内信；AI 客服可处理 60–80% 常规问题。</li>
+              <li><strong>退换货政策</strong>：美国惯例 30 天无理由退货；欧盟法定 14 天冷静期退货权（远程销售）；明确谁承担退货运费。</li>
+              <li><strong>差评处理</strong>：先私信了解原因 → 补发/退款 → 不得要求修改评论换取补偿（Amazon 违规）。</li>
+              <li><strong>话术原则</strong>：先共情、再给方案、给时间节点、主动补偿；用简洁英语，避免中式表达。</li>
+            </ul></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 7</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />完成 Listing 关键词调研与文案</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />准备 7 张图 + 视频</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />开启自动广告并设预算</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />申请品牌备案、开 Vine（如有）</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />独立站：完成必备政策页、支付、埋点</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />至少联系 10 位红人寄样</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />搭建客服模板库与 24 小时响应机制</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>新品多久能出单？</summary><p>Amazon 有广告投入一般 1–2 周出单，3 个月进入稳定期；TikTok Shop 视频爆了当天就能出单。</p></details>
+              <details><summary>ACoS 一直很高怎么办？</summary><p>检查转化率（图片、价格、评价）而不只是广告；否定无效词、降低泛词出价。</p></details>
+              <details><summary>独立站流量从哪来最快？</summary><p>付费广告（Meta/TikTok/Google）最快；SEO 和红人是长期资产。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m8" data-nav="工具">
+            <div class="head"><p class="head__eyebrow">模块八</p><h2>八、工具与系统</h2></div>
+
+            <h3 class="x-h3" id="m8-1">8.1 必备工具清单</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">类别</th><th scope="col">工具</th><th scope="col">价格区间</th><th scope="col">备注</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">选品</th><td>卖家精灵、Jungle Scout、Helium 10、Keepa</td><td>$20–100/月（卖家精灵约 ¥99–599/月）</td><td class="muted">Keepa 约 €19/月</td></tr>
+                <tr><th scope="row">TikTok 数据</th><td>FastMoss、Kalodata、EchoTik、TikTok Creative Center（免费）</td><td>¥0–1000/月</td><td></td></tr>
+                <tr><th scope="row">ERP 多平台管理</th><td>马帮 ERP、店小秘、积加 ERP、领星 ERP、易仓、通途</td><td>免费版 ~ ¥数千/月</td><td class="muted">订单、库存、采购、财务一体化</td></tr>
+                <tr><th scope="row">广告管理</th><td>Amazon 广告后台、Perpetua、Teikametrics、赛狐、Helium 10 Adtomic</td><td>$0–500/月</td><td></td></tr>
+                <tr><th scope="row">客服</th><td>Gorgias、Zendesk、Freshdesk、Tidio、ChatGPT/AI 客服</td><td>$0–300/月</td><td></td></tr>
+                <tr><th scope="row">数据分析</th><td>Google Analytics 4（免费）、Looker Studio（免费）、Triple Whale</td><td>$0–300/月</td><td></td></tr>
+                <tr><th scope="row">仓储 WMS</th><td>海外仓自带系统、领星 WMS</td><td>多随仓库免费</td><td></td></tr>
+                <tr><th scope="row">设计</th><td>Canva、Photoshop、AI 生图工具、Pippit/剪映 CapCut</td><td>$0–20/月</td><td></td></tr>
+                <tr><th scope="row">翻译与文案</th><td>DeepL、ChatGPT/Claude/通义/DeepSeek</td><td>$0–20/月</td><td class="muted">人工母语校对关键文案</td></tr>
+                <tr><th scope="row">防关联</th><td>紫鸟浏览器、AdsPower、VMLogin</td><td>¥100–1000/月</td><td class="muted">合规使用</td></tr>
+                <tr><th scope="row">税务合规</th><td>TaxJar、Avalara、VAT 服务商（如 J&amp;P、Avask、Taxually）</td><td>$19–500/月</td><td></td></tr>
+                <tr><th scope="row">商标专利查询</th><td>USPTO、EUIPO、WIPO、Google Patents</td><td>免费</td><td></td></tr>
+                <tr><th scope="row">项目协作</th><td>飞书、钉钉、Notion</td><td>免费起</td><td class="muted">SOP 文档</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m8-2">8.2 免费/低成本起步方案（月成本 &lt; ¥1000）</h3>
+            <div class="prose x-body"><ul>
+              <li>选品：Google Trends + TikTok Creative Center + 卖家精灵入门版/7 天试用 + Keepa 免费插件；</li>
+              <li>ERP：店小秘或马帮免费版；</li>
+              <li>设计：Canva 免费版 + 剪映 CapCut；</li>
+              <li>文案：ChatGPT / DeepSeek 免费版 + DeepL；</li>
+              <li>客服：平台站内信 + 模板库（飞书文档）；</li>
+              <li>数据：平台后台报表 + Google Sheets / 飞书多维表格；</li>
+              <li>收款：Payoneer/万里汇/PingPong（开户免费）。</li>
+            </ul></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 4</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />选定 1 个选品工具 + 1 个 ERP</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />建好 SKU 编码规则与库存表</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />设置客服模板库</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />建立周报数据看板（销量、广告、利润）</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>一开始就要买 ERP 吗？</summary><p>单平台 &lt; 50 单/天可用表格；多平台或 &gt; 50 单/天建议上 ERP（免费版即可）。</p></details>
+              <details><summary>AI 工具能完全替代运营吗？</summary><p>能大幅提效（文案、图片、客服、数据分析），但选品判断、合规和账户安全仍需人把关。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m9" data-nav="风险">
+            <div class="head"><p class="head__eyebrow">模块九</p><h2>九、风险与避坑</h2></div>
+
+            <h3 class="x-h3" id="m9-1">9.1 高频风险矩阵</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">风险</th><th scope="col">典型场景</th><th scope="col">后果</th><th scope="col">预防</th><th scope="col">发生后应对</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">资金风险</th><td>平台冻结、TRO 冻结、收款机构风控</td><td>现金流断裂</td><td>及时提现、多账户分散、远离侵权</td><td>律师介入、提交资料申诉</td></tr>
+                <tr><th scope="row">账号风险</th><td>关联、绩效不达标（ODR &gt; 1%、迟发率 &gt; 4%）、身份审核</td><td>封店</td><td>一店一环境、监控绩效</td><td>撰写 POA（Plan of Action，行动计划）申诉</td></tr>
+                <tr><th scope="row">物流风险</th><td>旺季爆仓、海关查验、货代跑路、丢件</td><td>断货、货损</td><td>选有实力货代、买保险、分批发货</td><td>索赔、启用备用渠道</td></tr>
+                <tr><th scope="row">合规风险</th><td>缺认证、标签不合规、EPR 缺失</td><td>下架、扣货、罚款</td><td>上架前做认证</td><td>补证、申诉</td></tr>
+                <tr><th scope="row">知识产权风险</th><td>商标/外观专利/图案版权投诉、TRO</td><td>下架、冻结、赔偿</td><td>上架前检索、自有设计</td><td>停售、评估和解/应诉</td></tr>
+                <tr><th scope="row">税务风险</th><td>少申报收入、买单出口、VAT 未注册</td><td>补税 + 滞纳金 + 罚款</td><td>规范主体与申报</td><td>主动补报更正</td></tr>
+                <tr><th scope="row">关税政策风险</th><td>美国加征关税、欧盟新增费用</td><td>利润被吃掉</td><td>定价留 10–15% 缓冲、多市场布局</td><td>调价、转市场、转产地（需真实原产地）</td></tr>
+                <tr><th scope="row">库存风险</th><td>备货过量、滞销</td><td>仓储费、资金占用</td><td>小批量多批次、销量预测</td><td>促销清仓、移仓、退运或销毁</td></tr>
+                <tr><th scope="row">汇率风险</th><td>人民币升值</td><td>结汇损失</td><td>分批结汇、锁汇</td><td>调整定价</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m9-2">9.2 新手最常踩的 20 个坑</h3>
+            <div class="prose x-body"><ol>
+              <li>跟卖品牌货或用了别人的商标词 → 投诉封号；</li>
+              <li>选了大件重货，算错头程和 FBA 费用 → 卖一单亏一单；</li>
+              <li>没算关税（尤其 2025 年后美国小包全面征税）→ 利润为负；</li>
+              <li>首批备货太多 → 滞销压资金；</li>
+              <li>一个电脑登录多个店铺 → 关联封店；</li>
+              <li>用个人卡、借用他人身份开店 → 资金无法合规回流；</li>
+              <li>刷单、返现换好评 → 评论被删、账号封停；</li>
+              <li>听信「包税双清」低价货代，货被扣或货代跑路；</li>
+              <li>带电产品走普货渠道 → 退回或销毁；</li>
+              <li>图片抄竞品 → 版权投诉；</li>
+              <li>不看平台绩效指标（迟发率、取消率、ODR）→ 突然封店；</li>
+              <li>欧洲站用了 FBA 却没注册 VAT → 账户冻结；</li>
+              <li>忽视 GPSR/EPR → 欧盟下架；</li>
+              <li>独立站没有政策页、没有埋点 → 广告无法优化、支付通道被关；</li>
+              <li>PayPal 纠纷率高 → 资金冻结 180 天；</li>
+              <li>只做一个爆款 → 被跟卖或被投诉后归零；</li>
+              <li>广告无差别烧钱，不看 ACoS 和利润 → 越卖越亏；</li>
+              <li>客服不及时回复（&gt; 24 小时）→ 账户健康下降；</li>
+              <li>季节性产品错过备货期 → Q4 断货；</li>
+              <li>不记账、不报税 → 平台报送后被税务追缴。</li>
+            </ol></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 5</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />每周检查账户健康指标</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />每月核对资金分布与提现</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />上新前完成侵权与合规检查</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />准备 POA 申诉模板</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />准备至少 1 个备用物流渠道</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>账号被封还能救回来吗？</summary><p>多数绩效类、审核类可以通过 POA 申诉恢复；严重侵权、关联、欺诈类很难。申诉要找根因、写纠正措施和预防措施。</p></details>
+              <details><summary>被 TRO 后资金能拿回来吗？</summary><p>和解后通常可解冻；不处理会被缺席判决划走资金。</p></details>
+              <details><summary>美国关税又涨了怎么办？</summary><p>重新核算定价、考虑东南亚/欧洲/拉美市场分散，若要转产地必须真实「实质性改变」，不能洗产地。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m10" data-nav="进阶">
+            <div class="head"><p class="head__eyebrow">模块十</p><h2>十、进阶与规模化</h2></div>
+
+            <h3 class="x-h3" id="m10-1">10.1 从单平台到多平台</h3>
+            <div class="prose x-body"><ul>
+              <li>节奏：月销 $3–5 万且稳定 → 开第二个平台/站点；</li>
+              <li>优先扩展顺序（以 Amazon 美国为主）：Amazon 加拿大/墨西哥 → Walmart → TikTok Shop 美国 → Amazon 欧洲 → 独立站；</li>
+              <li>工具：ERP 统一库存、海外仓多渠道发货。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m10-2">10.2 从代发到自有供应链</h3>
+            <div class="x-scroll"><table>
+              <thead><tr><th scope="col">阶段</th><th scope="col">月销售额</th><th scope="col">供应链形态</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">起步</th><td class="num">&lt; $1 万</td><td>1688 一件代发/小批量采购</td></tr>
+                <tr><th scope="row">成长</th><td class="num">$1–10 万</td><td>工厂直采 + 质检 + 固定货代</td></tr>
+                <tr><th scope="row">规模</th><td class="num">$10–50 万</td><td>OEM/ODM 定制、独家模具、年度框架合同</td></tr>
+                <tr><th scope="row">品牌</th><td class="num">&gt; $50 万</td><td>参股/自建工厂、研发团队、东南亚（越南/泰国/马来西亚）第二产地布局</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m10-3">10.3 品牌化</h3>
+            <div class="prose x-body"><ul>
+              <li>商标注册（美、欧、英、日）+ 平台品牌备案；</li>
+              <li>品牌视觉 VI：Logo、配色、包装、说明书；</li>
+              <li>产品差异化：基于差评改良、专利布局（外观/实用新型）；</li>
+              <li>内容资产：品牌故事、官网、社媒账号、UGC 素材库。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m10-4">10.4 私域运营</h3>
+            <div class="prose x-body"><ul>
+              <li>独立站会员体系、邮件/短信订阅（Klaviyo、Postscript）；</li>
+              <li>社群：Facebook Group、Discord、WhatsApp 社群（拉美/中东/东南亚尤其有效）；</li>
+              <li>注意：Amazon 禁止从订单中引导买家到站外，私域主要依托独立站和社媒。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m10-5">10.5 海外仓布局</h3>
+            <div class="prose x-body"><ul>
+              <li>美国：美西 + 美东双仓（月单量 &gt; 3000）；</li>
+              <li>欧洲：德国（中心仓）+ 英国（单独仓，脱欧后）；</li>
+              <li>其他：日本、澳洲、中东（迪拜/利雅得）、墨西哥（美客多 Full）。</li>
+            </ul></div>
+
+            <h3 class="x-h3" id="m10-6">10.6 团队搭建与 SOP</h3>
+            <div class="x-scroll"><table>
+              <thead><tr><th scope="col">阶段</th><th scope="col">人数</th><th scope="col">岗位</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1 人起步</th><td class="num">1</td><td>老板兼全部</td></tr>
+                <tr><th scope="row">小团队</th><td class="num">3–5</td><td>运营 ×2、美工/视频 ×1、采购物流 ×1、客服兼职</td></tr>
+                <tr><th scope="row">成长团队</th><td class="num">10–20</td><td>运营组长、广告专员、选品、设计、视频、采购、物流、财务、客服</td></tr>
+                <tr><th scope="row">规模</th><td class="num">30+</td><td>按平台/品类分事业部 + 中台（供应链、财务、法务、数据）</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-tip"><strong>必备 SOP</strong>：选品评估表、上新流程、Listing 模板、广告调整规则（每周）、补货公式（日均销量 × 备货周期 + 安全库存）、客服话术库、侵权自查流程、账户安全规范、月度利润核算表。</p>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 5</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />达到扩张门槛再开新平台</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />核心产品完成商标与专利布局</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />建立 OEM/ODM 合作和第二供应商</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />编写 5 个以上核心 SOP</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />建立月度利润表与 KPI</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>什么时候招人？</summary><p>当你 50% 以上时间花在重复性工作（上架、客服、发货）时。</p></details>
+              <details><summary>品牌化要花多少钱？</summary><p>商标 + 基础 VI + 包装 + 首批定制起步约 ¥3–10 万。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="m11" data-nav="品类">
+            <div class="head"><p class="head__eyebrow">模块十一</p><h2>十一、全行业品类指南（按启动投入分级）</h2></div>
+
+            <aside class="callout" aria-label="启动投入口径">
+              <p class="callout__head">「启动投入」怎么算</p>
+              <p class="callout__lead"><strong>首批货款 + 认证检测 + 头程物流 + 首 3 个月广告/样品 + 工具与店铺费用，不含人工。</strong></p>
+              <p class="fineprint">以下为 2026 年行业常见区间估算，实际因 SKU 数、市场、模式差异很大；关税按美国对华叠加税率（MFN + 301 清单 + 301 附加 12.5%）估算，以 <a class="link" href="https://hts.usitc.gov" target="_blank" rel="noopener">hts.usitc.gov</a> 查询为准。</p>
+            </aside>
+
+            <h3 class="x-h3" id="m11-0">11.0 四档投入总览</h3>
+            <div class="x-scroll x-scroll--xl"><table>
+              <thead><tr><th scope="col">档位</th><th scope="col">启动投入（人民币）</th><th scope="col">适合人群</th><th scope="col">推荐模式</th><th scope="col">推荐平台</th><th scope="col">典型品类</th><th scope="col">回本周期</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="x-tier"><span class="x-tier__l">A</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="x-tier__name">轻投入</span></span></th><td class="num">5 万以内</td><td>个人/个体户、宝妈、兼职、副业</td><td>全托管、一件代发、自发货小包</td><td>Temu 全托管、TikTok Shop 东南亚/英国、Shopee、Etsy、eBay</td><td>饰品、手机配件、文创贴纸、美甲工具、小宠物用品、节日小装饰、手工 DIY 材料</td><td class="num">1–3 个月</td></tr>
+                <tr><th scope="row"><span class="x-tier"><span class="x-tier__l">B</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="x-tier__name">中投入</span></span></th><td class="num">5–30 万</td><td>有一定资金的小团队（2–5 人）、贸易商</td><td>平台自运营 + FBA/海外仓</td><td>Amazon 美国/欧洲、TikTok Shop 美国、Walmart、速卖通</td><td>家居收纳、厨房小工具、宠物用品、户外露营小件、服装配饰、汽配小件、运动健身小器械</td><td class="num">3–6 个月</td></tr>
+                <tr><th scope="row"><span class="x-tier"><span class="x-tier__l">C</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="x-tier__name">重投入</span></span></th><td class="num">30–100 万</td><td>工厂、工贸一体企业、有供应链的贸易商</td><td>品牌化 + 多平台 + 海外仓</td><td>Amazon 多站点、独立站、Walmart、TikTok Shop、Mercado Libre</td><td>小家电、3C 电子（带电）、个护电器、儿童用品、家具（小件）、灯具、工具类</td><td class="num">6–12 个月</td></tr>
+                <tr><th scope="row"><span class="x-tier"><span class="x-tier__l">D</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="x-tier__name">超重投入</span></span></th><td class="num">100 万以上</td><td>品牌工厂、资本支持团队</td><td>自有品牌 DTC + 线上线下 + 自建/合作海外仓</td><td>独立站 + Amazon + 线下零售（Walmart/Target/Costco）+ 欧洲本土渠道</td><td>大家电、户外储能/电动出行、大件家具、智能硬件、医疗器械、美妆护肤、食品保健品、新能源配件</td><td class="num">12–24 个月</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="m11-1"><span class="x-tier"><span class="x-tier__l">A</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></span>11.1 A 档：轻投入（5 万元以内）</h3>
+            <div class="x-scroll x-scroll--xl"><table>
+              <thead><tr><th scope="col">品类</th><th scope="col">首批投入</th><th scope="col">毛利率</th><th scope="col">物流属性</th><th scope="col">合规门槛</th><th scope="col">推荐平台</th><th scope="col">主要风险</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">饰品/发饰（合金、不锈钢、树脂）</th><td class="num">¥3,000–1 万</td><td class="num">50–70%</td><td>轻小、普货</td><td>低；欧盟镍释放、美国加州重金属（铅镉）限制</td><td>Temu、TikTok Shop、Etsy、Shopee</td><td>款式侵权（大牌造型）、跟卖、退货</td></tr>
+                <tr><th scope="row">手机壳/数据线/支架（非电池）</th><td class="num">¥5,000–2 万</td><td class="num">40–60%</td><td>轻小</td><td>数据线需 FCC 声明（部分）、无锂电池</td><td>Temu、Shopee、Lazada、Amazon</td><td>品牌兼容词侵权（如「for iPhone」需规范写法）、价格战</td></tr>
+                <tr><th scope="row">美甲美睫工具、贴片</th><td class="num">¥3,000–1 万</td><td class="num">55–75%</td><td>轻小（不含液体）</td><td>甲油胶等液体属化妆品，新手避开</td><td>TikTok Shop、Shopee、Temu</td><td>液体/化学品物流限制</td></tr>
+                <tr><th scope="row">文创贴纸、手账、DIY 材料包</th><td class="num">¥2,000–8,000</td><td class="num">60–80%</td><td>轻小、扁平</td><td>低；原创设计避免版权</td><td>Etsy、TikTok Shop、Amazon Handmade</td><td>图案版权（迪士尼、动漫 IP）、TRO</td></tr>
+                <tr><th scope="row">小宠物用品（玩具、牵引绳、梳子）</th><td class="num">¥5,000–2 万</td><td class="num">45–60%</td><td>轻小</td><td>低；宠物零食属食品，避开</td><td>Temu、Amazon、TikTok Shop</td><td>质量问题差评</td></tr>
+                <tr><th scope="row">节日装饰（圣诞、万圣节、派对气球）</th><td class="num">¥5,000–3 万</td><td class="num">50–70%</td><td>轻、体积可能大</td><td>低；灯串带电需认证</td><td>Temu、Amazon、TikTok Shop</td><td>季节性强，错过旺季即滞销</td></tr>
+                <tr><th scope="row">汉服/国风配饰、折扇、发簪</th><td class="num">¥3,000–1.5 万</td><td class="num">55–70%</td><td>轻小</td><td>低</td><td>Etsy、TikTok Shop、eBay</td><td>文化描述准确、尺码</td></tr>
+                <tr><th scope="row">收纳小件（抽屉分隔、挂钩）</th><td class="num">¥5,000–2 万</td><td class="num">40–55%</td><td>轻、可能抛货</td><td>低</td><td>Temu、Shopee、TikTok Shop</td><td>体积重计费吃利润</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">A 档打法</p>
+            <div class="prose x-body"><ol>
+              <li>优先 Temu 全托管或 TikTok Shop 东南亚/英国跨境店，零租金或低佣金，平台负责物流/流量；</li>
+              <li>1688 一件代发测款，每款首批 ≤ 100 件；</li>
+              <li>用手机拍短视频（开箱、使用场景）发 TikTok 带货；</li>
+              <li>可用个体户起步，月销稳定 &gt; ¥3 万再升有限公司；</li>
+              <li>资金分配：货款 50%、样品与拍摄 15%、物流 20%、工具与推广 15%。</li>
+            </ol></div>
+            <p class="x-tip"><strong>A 档避坑</strong>：不碰带电、液体、食品、儿童玩具（12 岁以下需 CPC）、IP 周边；不做大件抛货；控制 SKU 数在 20 个以内。</p>
+
+            <h3 class="x-h3" id="m11-2"><span class="x-tier"><span class="x-tier__l">B</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span></span>11.2 B 档：中投入（5–30 万元）</h3>
+            <div class="x-scroll x-scroll--xl"><table>
+              <thead><tr><th scope="col">品类</th><th scope="col">首批投入</th><th scope="col">毛利率</th><th scope="col">物流属性</th><th scope="col">合规门槛</th><th scope="col">推荐平台</th><th scope="col">主要风险</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">家居收纳、浴室用品</th><td class="num">¥5–15 万</td><td class="num">35–50%</td><td>中等体积</td><td>低；食品接触类（如调料盒）需 FDA/LFGB</td><td>Amazon、Walmart、TikTok Shop</td><td>FBA 体积费、外观专利</td></tr>
+                <tr><th scope="row">厨房小工具（不带电）</th><td class="num">¥5–15 万</td><td class="num">40–55%</td><td>轻中</td><td>食品接触材料检测（FDA 21 CFR、LFGB）</td><td>Amazon、TikTok Shop、Temu 半托管</td><td>材质检测、差评</td></tr>
+                <tr><th scope="row">宠物用品（窝垫、喂食器非电、猫抓板）</th><td class="num">¥8–20 万</td><td class="num">35–50%</td><td>中大（抛货）</td><td>低</td><td>Amazon、Chewy（需美国主体）、TikTok Shop</td><td>体积运费、季节性弱</td></tr>
+                <tr><th scope="row">户外露营小件（折叠椅、天幕、营地灯非锂电）</th><td class="num">¥10–25 万</td><td class="num">35–50%</td><td>中</td><td>低；带锂电营地灯需 UN38.3</td><td>Amazon、Walmart、REI 外以 Amazon 为主</td><td>季节性（美国 4–9 月旺）</td></tr>
+                <tr><th scope="row">服装配饰（帽子、围巾、包、袜子）</th><td class="num">¥5–20 万</td><td class="num">45–60%</td><td>轻</td><td>纺织品成分标签（美国 FTC）、欧盟纺织 EPR（法国）</td><td>Amazon、TikTok Shop、SHEIN 平台、Temu</td><td>尺码退货率 10–30%、款式侵权</td></tr>
+                <tr><th scope="row">汽配小件（车载收纳、遮阳挡、清洁工具）</th><td class="num">¥5–15 万</td><td class="num">40–55%</td><td>轻中</td><td>低；电子类需 FCC</td><td>Amazon、eBay（汽配强）、Walmart</td><td>车型适配信息准确</td></tr>
+                <tr><th scope="row">运动健身小器械（弹力带、瑜伽垫、跳绳）</th><td class="num">¥5–20 万</td><td class="num">40–55%</td><td>中</td><td>低；Prop 65 警示（加州）</td><td>Amazon、TikTok Shop、Walmart</td><td>同质化、价格战</td></tr>
+                <tr><th scope="row">园艺工具、种植盆</th><td class="num">¥5–15 万</td><td class="num">35–50%</td><td>中、可能重</td><td>低；种子/土壤属植物检疫，避开</td><td>Amazon、Walmart、eBay</td><td>季节性（春季）</td></tr>
+                <tr><th scope="row">办公文具、桌面周边</th><td class="num">¥5–12 万</td><td class="num">40–55%</td><td>轻</td><td>低</td><td>Amazon、Temu、Walmart</td><td>返校季集中</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">B 档打法</p>
+            <div class="prose x-body"><ol>
+              <li>主攻 Amazon 美国站 + FBA，提前注册商标做品牌备案；</li>
+              <li>首批每款 300–800 件，3–5 个 SKU，海运快船头程（美森/以星）；</li>
+              <li>预算：货款 40%、头程 + 关税 20%、FBA 费用预留 10%、广告与测评（Vine）20%、工具与认证 10%；</li>
+              <li>关税测算必须做：家居塑料制品常见叠加约 35–45%，纺织服装叠加后可达 40–60%；</li>
+              <li>第二平台：Walmart 或 TikTok Shop 美国（用第三方海外仓共享库存）。</li>
+            </ol></div>
+            <p class="x-tip"><strong>B 档避坑</strong>：外观专利检索（家居、厨房类重灾区）；FBA 库容与仓储超龄费；服装类预留退货成本；Q4 前 90–120 天备货。</p>
+
+            <h3 class="x-h3" id="m11-3"><span class="x-tier"><span class="x-tier__l">C</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>11.3 C 档：重投入（30–100 万元）</h3>
+            <div class="x-scroll x-scroll--xl"><table>
+              <thead><tr><th scope="col">品类</th><th scope="col">首批投入</th><th scope="col">毛利率</th><th scope="col">物流属性</th><th scope="col">合规门槛</th><th scope="col">推荐平台</th><th scope="col">主要风险</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">小家电（咖啡机、榨汁杯、空气炸锅、电热水壶）</th><td class="num">¥30–80 万</td><td class="num">30–45%</td><td>中、带电</td><td>UL/ETL（Amazon 多类目强制）、FCC、CE/LVD/EMC、RoHS、ERP 能效、欧盟 WEEE EPR</td><td>Amazon、独立站、Walmart</td><td>认证费高（¥5–15 万/款）、召回风险、售后</td></tr>
+                <tr><th scope="row">3C 电子（耳机、充电宝、智能手表、蓝牙音箱）</th><td class="num">¥30–100 万</td><td class="num">25–40%</td><td>带锂电池</td><td>FCC ID、UL 2056（充电宝）、UN38.3、MSDS、CE-RED、电池法 EPR、美国 CPSC</td><td>Amazon、TikTok Shop、独立站</td><td>带电物流贵且慢、专利（蓝牙/快充协议）、品牌兼容侵权</td></tr>
+                <tr><th scope="row">个护电器（电动牙刷、剃须刀、吹风机、按摩仪）</th><td class="num">¥30–80 万</td><td class="num">35–50%</td><td>带电</td><td>UL/ETL、FCC、CE；部分按摩/理疗产品可能被归为医疗器械（FDA Class I/II）</td><td>Amazon、独立站、TikTok Shop</td><td>医疗宣称违规、专利</td></tr>
+                <tr><th scope="row">儿童用品/玩具（益智玩具、绘本、婴儿用品）</th><td class="num">¥30–60 万</td><td class="num">40–55%</td><td>轻中</td><td>CPSIA + CPC（CPSC 认可实验室）、ASTM F963、EN71（欧盟）、小零件/磁铁/纽扣电池（Reese's Law）限制</td><td>Amazon（需类目审核）、Walmart、Temu</td><td>认证严、召回、Q4 限制</td></tr>
+                <tr><th scope="row">灯具/LED 照明（台灯、氛围灯、太阳能灯）</th><td class="num">¥30–60 万</td><td class="num">35–50%</td><td>中、带电</td><td>UL/ETL、FCC、CE、ERP 能效、RoHS</td><td>Amazon、Walmart、独立站</td><td>认证与质量</td></tr>
+                <tr><th scope="row">五金工具/电动工具（锂电）</th><td class="num">¥40–100 万</td><td class="num">30–45%</td><td>中重、带电</td><td>UL/ETL、CE-MD 机械指令、UN38.3</td><td>Amazon、Home Depot 平台、Walmart</td><td>售后、钢铁类可能涉及 232 关税</td></tr>
+                <tr><th scope="row">小件家具（边几、置物架、办公椅）</th><td class="num">¥40–100 万</td><td class="num">30–45%</td><td>大件重货</td><td>加州 CARB（板材甲醛）、TSCA Title VI、防倾倒法（STURDY Act）</td><td>Amazon、Wayfair、Walmart</td><td>家具适用 232 关税、大件尾程贵、破损</td></tr>
+                <tr><th scope="row">服装品牌（自有设计）</th><td class="num">¥30–80 万</td><td class="num">50–65%</td><td>轻</td><td>纺织标签、欧盟纺织 EPR、REACH</td><td>独立站、Amazon、TikTok Shop</td><td>库存积压、尺码退货</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">C 档打法</p>
+            <div class="prose x-body"><ol>
+              <li>必须有限公司 + 一般纳税人 + 出口退税（9810 海外仓「离境即退税」改善现金流，可退 9–13%）；</li>
+              <li>商标 + 外观/实用新型专利布局（美国、欧盟），为差异化设计做保护；</li>
+              <li>美国美西 + 美东双海外仓，配合 FBA；</li>
+              <li>首款预留认证费 ¥5–15 万、首批每款 1000–3000 件；</li>
+              <li>投入分配：货款 35%、认证与专利 10%、头程关税与仓储 20%、广告与红人 25%、团队与工具 10%；</li>
+              <li>渠道：Amazon 为主 + 独立站品牌化 + 红人（YouTube 测评对电子类效果好）。</li>
+            </ol></div>
+            <p class="x-tip"><strong>C 档避坑</strong>：带电产品物流渠道（不能走普货）；欧盟电池法（2025 年起分阶段实施电池护照、碳足迹等要求）；家具与钢铝制品的 232 关税；产品责任险（Product Liability Insurance，美国零售渠道常要求 $100–200 万保额，年费约 $1,500–5,000）。</p>
+
+            <h3 class="x-h3" id="m11-4"><span class="x-tier"><span class="x-tier__l">D</span><span class="x-tier__bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>11.4 D 档：超重投入（100 万元以上）</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">品类</th><th scope="col">启动投入</th><th scope="col">毛利率</th><th scope="col">核心门槛</th><th scope="col">推荐渠道</th><th scope="col">主要风险</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">户外储能电源、太阳能板</th><td class="num">¥150–500 万</td><td class="num">30–45%</td><td>UL 2743/UL 9540、UN38.3、9 类危险品海运、欧盟电池法、IEEE 1547（并网）</td><td>独立站 + Amazon + Home Depot/Costco 线下 + 欧洲本土分销</td><td>资金占用大、电池安全召回、关税（锂电池 301 税率上调）</td></tr>
+                <tr><th scope="row">电动出行（电动滑板车、电助力自行车 E-bike）</th><td class="num">¥200–800 万</td><td class="num">25–40%</td><td>UL 2849（E-bike）/UL 2272（滑板车）、欧盟 EN 15194、纽约等城市强制认证、反倾销（欧盟对华自行车/E-bike 有反倾销税）</td><td>独立站 + 线下经销商 + 海外售后网点</td><td>反倾销税、售后维修、大件物流</td></tr>
+                <tr><th scope="row">大家电/厨电（冰箱、洗碗机、制冰机）</th><td class="num">¥200–1000 万</td><td class="num">20–35%</td><td>UL、DOE 能效、ENERGY STAR、欧盟 ERP 能效标签</td><td>Amazon、线下零售、本地分销</td><td>大件物流、售后网点</td></tr>
+                <tr><th scope="row">智能硬件（安防摄像头、扫地机器人、智能门锁）</th><td class="num">¥200–1000 万</td><td class="num">30–45%</td><td>FCC、UL、数据隐私（GDPR、美国各州隐私法、欧盟网络安全 RED 指令要求 2025-08 起生效）、专利</td><td>独立站 + Amazon + Best Buy 等</td><td>专利诉讼（337 调查）、数据合规、美国对部分中国联网设备的限制政策</td></tr>
+                <tr><th scope="row">美妆护肤/彩妆</th><td class="num">¥100–500 万</td><td class="num">60–80%</td><td>美国 MoCRA（设施注册、产品列名、安全证明）、欧盟 CPNP + CPSR + 欧盟负责人、成分标签 INCI</td><td>独立站 + TikTok Shop + Amazon + Sephora/Ulta</td><td>液体物流、配方合规、宣称违规</td></tr>
+                <tr><th scope="row">食品/保健品（零食、茶叶、膳食补充剂）</th><td class="num">¥100–500 万</td><td class="num">40–60%</td><td>FDA 食品设施注册 + Prior Notice、FSVP 外国供应商验证、膳食补充剂 cGMP、营养标签；欧盟进口商与卫生证书</td><td>独立站、Amazon（需类目审核）、华人超市渠道</td><td>清关扣货、保质期、标签合规</td></tr>
+                <tr><th scope="row">医疗器械（血压计、血氧仪、护具）</th><td class="num">¥100–500 万</td><td class="num">40–60%</td><td>FDA 510(k)/注册列名、欧盟 MDR（CE + 公告机构）、UDI</td><td>独立站、Amazon（类目审核）、医疗渠道</td><td>注册周期长（6–18 个月）、法律责任</td></tr>
+                <tr><th scope="row">大件家具/户外家具</th><td class="num">¥150–500 万</td><td class="num">30–45%</td><td>CARB/TSCA、STURDY 法案、232 关税（家具）</td><td>独立站 + Wayfair + Amazon + 线下</td><td>大件仓储与尾程、破损率</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-h4">D 档打法</p>
+            <div class="prose x-body"><ol>
+              <li>品牌先行：全球商标布局（马德里体系）、专利（PCT）、品牌官网与社媒矩阵；</li>
+              <li>多市场分散关税风险：美国 + 欧洲 + 日本/澳洲 + 中东；考虑东南亚（越南、泰国、马来西亚）第二产地，但必须构成真实「实质性改变」（Substantial Transformation），不得洗产地；</li>
+              <li>渠道：独立站 DTC + Amazon + 线下零售（需要 UPC/GS1 条码、EDI 对接、产品责任险、验厂审核）；</li>
+              <li>自建或合作海外仓 + 海外售后/维修网点；</li>
+              <li>团队 15–50 人：品牌、产品、研发、合规法务、市场、供应链、财务；</li>
+              <li>融资与资金：出口信用保险（中信保）、供应链金融、9810 预退税改善现金流。</li>
+            </ol></div>
+            <p class="x-tip"><strong>D 档避坑</strong>：337 调查与专利诉讼（电子/智能硬件）；欧盟反倾销/反补贴税（E-bike、部分光伏、钢制品）；电池运输与仓储消防要求；医疗/美妆/食品的监管注册周期；线下零售账期（60–120 天）对现金流的压力。</p>
+
+            <h3 class="x-h3" id="m11-5">11.5 按品类快速查合规与关税（速查表）</h3>
+            <div class="x-scroll x-scroll--l"><table>
+              <thead><tr><th scope="col">大类</th><th scope="col">美国核心合规</th><th scope="col">欧盟核心合规</th><th scope="col">美国关税叠加参考（对华）</th><th scope="col">新手可做？</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">饰品配件</th><td>加州重金属、Prop 65</td><td>REACH（镍、铅、镉）</td><td class="num">约 15–45%</td><td>✅</td></tr>
+                <tr><th scope="row">家居收纳</th><td>Prop 65</td><td>GPSR</td><td class="num">约 35–45%</td><td>✅</td></tr>
+                <tr><th scope="row">厨房用品（非电）</th><td>FDA 食品接触</td><td>LFGB / EU 10/2011</td><td class="num">约 35–50%</td><td>✅（需检测）</td></tr>
+                <tr><th scope="row">服装鞋帽</th><td>FTC 纺织标签、CPSIA（童装）</td><td>纺织标签法规、法国纺织 EPR</td><td class="num">约 40–60%</td><td>⚠️ 退货率高</td></tr>
+                <tr><th scope="row">宠物用品</th><td>Prop 65</td><td>GPSR</td><td class="num">约 35–45%</td><td>✅</td></tr>
+                <tr><th scope="row">户外运动</th><td>Prop 65、CPSC</td><td>GPSR、EN 标准</td><td class="num">约 35–45%</td><td>✅</td></tr>
+                <tr><th scope="row">小家电</th><td>UL/ETL、FCC、DOE</td><td>CE（LVD/EMC）、RoHS、WEEE</td><td class="num">约 20–50%</td><td>⚠️ 认证费高</td></tr>
+                <tr><th scope="row">3C 电子（带电）</th><td>FCC、UL、UN38.3</td><td>CE-RED、电池法、WEEE</td><td>约 20–50%（锂电池税率更高）</td><td>⚠️</td></tr>
+                <tr><th scope="row">儿童玩具</th><td>CPSIA、CPC、ASTM F963</td><td>EN71、CE</td><td class="num">约 12.5–40%</td><td>❌ 新手慎入</td></tr>
+                <tr><th scope="row">家具</th><td>CARB、TSCA、STURDY</td><td>GPSR、EUTR（木材）</td><td>232 家具关税另计</td><td>❌ 大件</td></tr>
+                <tr><th scope="row">美妆护肤</th><td>MoCRA</td><td>CPNP、CPSR</td><td class="muted">视品类</td><td>❌ 新手慎入</td></tr>
+                <tr><th scope="row">食品保健品</th><td>FDA、FSVP</td><td>卫生证书、进口商</td><td class="muted">视品类</td><td>❌ 新手慎入</td></tr>
+                <tr><th scope="row">医疗器械</th><td>FDA 510(k)</td><td>MDR</td><td class="muted">视品类</td><td>❌</td></tr>
+                <tr><th scope="row">储能/电动出行</th><td>UL 2743/2849/2272</td><td>电池法、EN 15194、反倾销</td><td>高且变化快</td><td>❌</td></tr>
+              </tbody>
+            </table></div>
+            <p class="fineprint">关税区间为示意：MFN 基础税率 0–30% + 301 清单（7.5%/25%/50%/100%）+ 301 附加 12.5%，232 品类（钢铝、家具等）适用 232 税率替代 12.5% 附加。务必用具体 10 位 HTS 编码查询。</p>
+
+            <h3 class="x-h3" id="m11-6">11.6 如何根据自己的资金选档</h3>
+            <div class="prose x-body"><ol>
+              <li><strong>只有 1–5 万、没有经验</strong>：A 档，Temu 全托管或 TikTok Shop 跨境店练手 3 个月；</li>
+              <li><strong>有 5–30 万、能投入全职</strong>：B 档，Amazon 美国 FBA 做 3–5 款非电标品；</li>
+              <li><strong>有工厂或 30 万以上、有团队</strong>：C 档，带电/认证门槛品类反而竞争更小，做品牌 + 退税；</li>
+              <li><strong>百万级以上、有品牌规划</strong>：D 档，多市场多渠道，先做合规与知识产权布局；</li>
+              <li><strong>通用原则</strong>：先用 A/B 档品类验证团队能力，再逐级升档；任何档位都预留 20% 现金应对关税和政策变化。</li>
+            </ol></div>
+
+            <h3 class="x-h3">本模块检查清单 <span class="chip">已完成 0 / 6</span></h3>
+            <ul class="checklist x-checks">
+              <li><label class="checklist__item x-check"><input type="checkbox" />按自有资金确定投入档位</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />在档位内选 2–3 个品类，查合规速查表</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />用 HTS 编码算出实际关税叠加</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />计算含关税、物流、平台费、广告、退货后的净利率</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />确认是否需要类目审核或认证，并列入预算</label></li>
+              <li><label class="checklist__item x-check"><input type="checkbox" />预留 20% 应急资金</label></li>
+            </ul>
+
+            <h3 class="x-h3">FAQ</h3>
+            <div class="x-faq">
+              <details><summary>5 万以内能做 Amazon 吗？</summary><p>能，但只能做 1–2 款轻小标品，广告预算紧，容错低。新手更建议先做全托管或 TikTok Shop 积累经验。</p></details>
+              <details><summary>为什么带电产品反而适合有实力的卖家？</summary><p>认证、物流、售后门槛把大量小卖家挡在外面，竞争更小、客单价更高，品牌溢价更明显。</p></details>
+              <details><summary>关税太高，哪些品类受影响最小？</summary><p>MFN 基础税率为 0 且不在高税率 301 清单内的品类（部分电子产品、书籍等）相对有利；也可以把重心转向欧洲、中东、东南亚、拉美市场。具体以 HTS 查询为准。</p></details>
+              <details><summary>服装能不能做？</summary><p>能，利润高但退货率高、尺码复杂，建议从配饰（帽、包、围巾）起步，再做服装。</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="plan30" data-nav="30天计划">
+            <div class="head"><p class="head__eyebrow">下一步</p><h2>30 天快速启动行动计划</h2><p class="head__sub">四周，每两三天一个任务，每个任务一份产出。</p></div>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">周</th><th scope="col">天</th><th scope="col">任务</th><th scope="col">产出</th></tr></thead>
+              <tbody>
+                <tr><th scope="rowgroup" rowspan="3">第 1 周 <small>准备</small></th><td class="num">D1–2</td><td>学习本指南模块一、二；确定模式、主平台、主市场</td><td>一页决策表</td></tr>
+                <tr><td class="num">D3–5</td><td>注册有限公司/个体户（同步进行）、开对公账户、办双币信用卡</td><td>营业执照申请受理</td></tr>
+                <tr><td class="num">D6–7</td><td>注册收款账户（Payoneer/万里汇/PingPong 至少 1 个）、注册邮箱、准备网络环境</td><td>收款账户</td></tr>
+                <tr><th scope="rowgroup" rowspan="3">第 2 周 <small>选品与开店</small></th><td class="num">D8–10</td><td>用数据工具筛 20 个候选品，按选品公式打分，留 3–5 个</td><td>选品评估表</td></tr>
+                <tr><td class="num">D11–12</td><td>侵权检索 + 合规认证确认；联系 3–5 家供应商要样品和报价</td><td>样品订单</td></tr>
+                <tr><td class="num">D13–14</td><td>提交平台开店申请（准备视频验证/审核材料）；提交商标申请</td><td>店铺审核中</td></tr>
+                <tr><th scope="rowgroup" rowspan="3">第 3 周 <small>上架与物流</small></th><td class="num">D15–17</td><td>收样品、质检、拍照/做主图和视频、写 Listing（标题、五点、描述、关键词）</td><td>Listing 草稿</td></tr>
+                <tr><td class="num">D18–19</td><td>询 3 家货代报价、确认 HS 编码与关税、确定头程方式和海外仓/FBA</td><td>物流方案</td></tr>
+                <tr><td class="num">D20–21</td><td>店铺开通后上架产品；下首批订单（100–300 件或全托管备货）</td><td>产品上线</td></tr>
+                <tr><th scope="rowgroup" rowspan="3">第 4 周 <small>启动与复盘</small></th><td class="num">D22–24</td><td>发货头程；准备客服模板、退货政策；设置 ERP/表格</td><td>发货单号</td></tr>
+                <tr><td class="num">D25–27</td><td>开启广告（自动广告 / TikTok 达人寄样 / 独立站测试广告）；联系 10 位红人</td><td>广告运行</td></tr>
+                <tr><td class="num">D28–30</td><td>复盘：数据（曝光、点击率、转化率、ACoS、利润）；制定下月计划；确定是否追加或换品</td><td>30 天复盘报告</td></tr>
+              </tbody>
+            </table></div>
+            <p class="x-tip"><strong>30 天后的里程碑</strong>：店铺开通、1–3 款产品上线、首单产生（FBA 模式货到仓后）、建立完整利润模型。</p>
+            <div class="links"><a class="btn" data-hark-action="plan-my-30-days" style="display:none">帮我把 30 天计划排进日历</a></div>
+          </section>
+
+          <section class="section" id="resources" data-nav="资源">
+            <div class="head"><h2>资源汇总</h2><p class="head__sub">政策以官方链接为准；服务商仅举例，非背书。</p></div>
+
+            <h3 class="x-h3" id="res-official">官方链接（政策以此为准）</h3>
+            <div class="x-scroll x-scroll--m"><table>
+              <thead><tr><th scope="col">名称</th><th scope="col">链接</th><th scope="col">用途</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">亚马逊全球开店（中国）</th><td><a class="link" href="https://gs.amazon.cn" target="_blank" rel="noopener">gs.amazon.cn</a></td><td>Amazon 招商、费用、政策</td></tr>
+                <tr><th scope="row">Amazon Seller Central 美国</th><td><a class="link" href="https://sellercentral.amazon.com" target="_blank" rel="noopener">sellercentral.amazon.com</a></td><td>卖家后台</td></tr>
+                <tr><th scope="row">TikTok Shop 跨境招商</th><td><a class="link" href="https://seller.tiktokglobalshop.com" target="_blank" rel="noopener">seller.tiktokglobalshop.com</a></td><td>TikTok Shop 入驻</td></tr>
+                <tr><th scope="row">TikTok Creative Center</th><td><a class="link" href="https://ads.tiktok.com/business/creativecenter" target="_blank" rel="noopener">ads.tiktok.com/business/creativecenter</a></td><td>热门趋势与广告素材</td></tr>
+                <tr><th scope="row">Temu 卖家中心</th><td><a class="link" href="https://seller.kuajingmaihuo.com" target="_blank" rel="noopener">seller.kuajingmaihuo.com</a></td><td>Temu 招商</td></tr>
+                <tr><th scope="row">速卖通招商</th><td><a class="link" href="https://sell.aliexpress.com" target="_blank" rel="noopener">sell.aliexpress.com</a></td><td>速卖通入驻</td></tr>
+                <tr><th scope="row">Shopee 跨境</th><td><a class="link" href="https://shopee.cn" target="_blank" rel="noopener">shopee.cn</a></td><td>Shopee 招商</td></tr>
+                <tr><th scope="row">Shopify</th><td><a class="link" href="https://www.shopify.com" target="_blank" rel="noopener">www.shopify.com</a></td><td>独立站</td></tr>
+                <tr><th scope="row">美国海关 CBP 电商 FAQ</th><td><a class="link" href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" target="_blank" rel="noopener">cbp.gov/trade/basic-import-export/e-commerce/faqs</a></td><td>美国小额豁免取消细则</td></tr>
+                <tr><th scope="row">美国关税税则 HTS</th><td><a class="link" href="https://hts.usitc.gov" target="_blank" rel="noopener">hts.usitc.gov</a></td><td>查美国关税税率</td></tr>
+                <tr><th scope="row">美国专利商标局 USPTO</th><td><a class="link" href="https://www.uspto.gov" target="_blank" rel="noopener">www.uspto.gov</a></td><td>商标/专利检索与申请</td></tr>
+                <tr><th scope="row">美国 CPSC</th><td><a class="link" href="https://www.cpsc.gov" target="_blank" rel="noopener">www.cpsc.gov</a></td><td>儿童产品与消费品安全</td></tr>
+                <tr><th scope="row">美国 FDA</th><td><a class="link" href="https://www.fda.gov" target="_blank" rel="noopener">www.fda.gov</a></td><td>食品、化妆品、医疗器械</td></tr>
+                <tr><th scope="row">欧盟 €3 关税说明</th><td><a class="link" href="https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu/customs/eu-customs-reform_en</a></td><td>欧盟海关改革</td></tr>
+                <tr><th scope="row">欧盟 IOSS / VAT 一站式</th><td><a class="link" href="https://vat-one-stop-shop.ec.europa.eu" target="_blank" rel="noopener">vat-one-stop-shop.ec.europa.eu</a></td><td>VAT OSS/IOSS</td></tr>
+                <tr><th scope="row">欧盟知识产权局 EUIPO</th><td><a class="link" href="https://euipo.europa.eu" target="_blank" rel="noopener">euipo.europa.eu</a></td><td>欧盟商标/外观</td></tr>
+                <tr><th scope="row">WIPO 全球品牌数据库</th><td><a class="link" href="https://branddb.wipo.int" target="_blank" rel="noopener">branddb.wipo.int</a></td><td>全球商标检索</td></tr>
+                <tr><th scope="row">Google Patents</th><td><a class="link" href="https://patents.google.com" target="_blank" rel="noopener">patents.google.com</a></td><td>专利检索</td></tr>
+                <tr><th scope="row">国家税务总局政策法规库</th><td><a class="link" href="https://fgk.chinatax.gov.cn" target="_blank" rel="noopener">fgk.chinatax.gov.cn</a></td><td>出口退税、平台报送政策</td></tr>
+                <tr><th scope="row">中国国际贸易单一窗口</th><td><a class="link" href="https://www.singlewindow.cn" target="_blank" rel="noopener">www.singlewindow.cn</a></td><td>报关、海关备案</td></tr>
+                <tr><th scope="row">中国海关总署</th><td><a class="link" href="http://www.customs.gov.cn" target="_blank" rel="noopener">www.customs.gov.cn</a></td><td>监管方式、商品编码</td></tr>
+                <tr><th scope="row">国家外汇管理局</th><td><a class="link" href="https://www.safe.gov.cn" target="_blank" rel="noopener">www.safe.gov.cn</a></td><td>跨境收付与结汇</td></tr>
+                <tr><th scope="row">商务部「走出去」公共服务平台</th><td><a class="link" href="http://fec.mofcom.gov.cn" target="_blank" rel="noopener">fec.mofcom.gov.cn</a></td><td>国别指南</td></tr>
+                <tr><th scope="row">Google Trends</th><td><a class="link" href="https://trends.google.com" target="_blank" rel="noopener">trends.google.com</a></td><td>需求趋势</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="res-vendors">服务商类型速查</h3>
+            <div class="x-scroll"><table>
+              <thead><tr><th scope="col">类型</th><th scope="col">代表（举例，非背书）</th><th scope="col">何时需要</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">跨境收款</th><td>Payoneer、万里汇、PingPong、连连国际、空中云汇</td><td>开店前</td></tr>
+                <tr><th scope="row">货代/专线</th><td>云途、燕文、递四方、纵腾、华贸、各 FBA 头程货代</td><td>首批发货前</td></tr>
+                <tr><th scope="row">海外仓</th><td>谷仓、万邑通、出口易、乐歌、西邮</td><td>半托管/多平台/独立站</td></tr>
+                <tr><th scope="row">检测认证</th><td>SGS、Intertek、TÜV、BV、华测 CTI</td><td>上架前</td></tr>
+                <tr><th scope="row">验货</th><td>QIMA、第三方验货员</td><td>大货出厂前</td></tr>
+                <tr><th scope="row">VAT/税务</th><td>Avalara、TaxJar、各 VAT 代理、国内代账公司</td><td>欧洲站/独立站/记账</td></tr>
+                <tr><th scope="row">知识产权律所</th><td>商标代理、跨境律所（TRO 应诉）</td><td>品牌化/被诉时</td></tr>
+                <tr><th scope="row">ERP</th><td>马帮、店小秘、领星、积加、易仓</td><td>多平台/日单 50+</td></tr>
+                <tr><th scope="row">建站/投放代理</th><td>Shopify Partner、Meta/Google 官方代理商</td><td>独立站</td></tr>
+              </tbody>
+            </table></div>
+
+            <h3 class="x-h3" id="res-learn">学习与社群</h3>
+            <div class="cards">
+              <div><h3>官方</h3><p>亚马逊全球开店「卖家大学」、TikTok Shop 学习中心（Academy）、Shopee 大学、Shopify Academy、Google Skillshop</p></div>
+              <div><h3>媒体</h3><p>雨果跨境、AMZ123、出海网、白鲸出海、知无不言跨境电商社区</p></div>
+              <div><h3>社群</h3><p>各平台官方招商经理微信群、当地跨境电商协会、综试区孵化园、行业展会（深圳跨境电商展 CCEE、厦门跨交会、广交会）</p></div>
+            </div>
+          </section>
+
+          <section class="section" id="glossary" data-nav="术语">
+            <div class="head"><h2>术语表（中英对照）</h2></div>
+            <div class="x-scroll"><table>
+              <thead><tr><th scope="col">术语</th><th scope="col">中文</th><th scope="col">英文全称</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FBA</th><td>亚马逊物流</td><td>Fulfillment by Amazon</td></tr>
+                <tr><th scope="row">FBT</th><td>TikTok 物流</td><td>Fulfilled by TikTok</td></tr>
+                <tr><th scope="row">IOR</th><td>进口商</td><td>Importer of Record</td></tr>
+                <tr><th scope="row">DDP</th><td>完税后交货</td><td>Delivered Duty Paid</td></tr>
+                <tr><th scope="row">DAP</th><td>目的地交货</td><td>Delivered at Place</td></tr>
+                <tr><th scope="row">HS Code</th><td>海关编码</td><td>Harmonized System Code</td></tr>
+                <tr><th scope="row">HTS</th><td>美国协调关税表</td><td>Harmonized Tariff Schedule</td></tr>
+                <tr><th scope="row">VAT</th><td>增值税</td><td>Value Added Tax</td></tr>
+                <tr><th scope="row">IOSS</th><td>进口一站式</td><td>Import One-Stop Shop</td></tr>
+                <tr><th scope="row">EPR</th><td>生产者延伸责任</td><td>Extended Producer Responsibility</td></tr>
+                <tr><th scope="row">GPSR</th><td>通用产品安全法规</td><td>General Product Safety Regulation</td></tr>
+                <tr><th scope="row">ACoS</th><td>广告销售成本比</td><td>Advertising Cost of Sales</td></tr>
+                <tr><th scope="row">TACoS</th><td>总广告销售比</td><td>Total ACoS</td></tr>
+                <tr><th scope="row">PPC</th><td>按点击付费</td><td>Pay-Per-Click</td></tr>
+                <tr><th scope="row">BSR</th><td>畅销排名</td><td>Best Sellers Rank</td></tr>
+                <tr><th scope="row">ASIN</th><td>亚马逊标准识别号</td><td>Amazon Standard Identification Number</td></tr>
+                <tr><th scope="row">SKU</th><td>库存单位</td><td>Stock Keeping Unit</td></tr>
+                <tr><th scope="row">ODR</th><td>订单缺陷率</td><td>Order Defect Rate</td></tr>
+                <tr><th scope="row">POA</th><td>行动计划（申诉）</td><td>Plan of Action</td></tr>
+                <tr><th scope="row">TRO</th><td>临时限制令</td><td>Temporary Restraining Order</td></tr>
+                <tr><th scope="row">OEM</th><td>贴牌代工</td><td class="muted">—</td></tr>
+                <tr><th scope="row">ODM</th><td>设计代工</td><td class="muted">—</td></tr>
+                <tr><th scope="row">QC</th><td>质检</td><td>Quality Control</td></tr>
+                <tr><th scope="row">AQL</th><td>可接受质量水平</td><td>Acceptable Quality Level</td></tr>
+                <tr><th scope="row">CRO</th><td>转化率优化</td><td class="muted">—</td></tr>
+                <tr><th scope="row">KOL</th><td>关键意见领袖</td><td class="muted">—</td></tr>
+                <tr><th scope="row">UGC</th><td>用户生成内容</td><td>User Generated Content</td></tr>
+                <tr><th scope="row">MPF</th><td>商品处理费</td><td>Merchandise Processing Fee</td></tr>
+                <tr><th scope="row">De Minimis</th><td>小额豁免</td><td class="muted">—</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="foot">
+        <p>本指南为通用实操参考，不构成法律、税务或投资建议。关税、税率、平台费用和政策随时变化（<strong>信息更新至 2026 年 12 月，政策以官方最新文件为准</strong>），请以官方最新文件、平台后台公告及专业律师/税务师意见为准。</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <a class="x-top" id="x-top" href="#top" aria-label="回到顶部">↑ 回到顶部</a>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var doc = document, body = doc.body;
+        var toc = doc.getElementById("x-toc");
+        var menu = doc.getElementById("x-menu");
+        var now = doc.getElementById("x-now");
+        var topBtn = doc.getElementById("x-top");
+        var mobile = window.matchMedia("(max-width: 899px)");
+
+        function setOpen(open) {
+          body.classList.toggle("x-open", open);
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) { var f = toc.querySelector("a[aria-current='true']") || toc.querySelector("a"); if (f) f.focus({ preventScroll: true }); }
+        }
+        menu.addEventListener("click", function () { setOpen(!body.classList.contains("x-open")); });
+        doc.getElementById("x-close").addEventListener("click", function () { setOpen(false); menu.focus(); });
+        doc.getElementById("x-scrim").addEventListener("click", function () { setOpen(false); });
+        doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && body.classList.contains("x-open")) { setOpen(false); menu.focus(); } });
+        toc.addEventListener("click", function (e) { if (e.target.closest("a") && mobile.matches) setOpen(false); });
+
+        /* scroll-spy */
+        var tops = [].slice.call(toc.querySelectorAll(":scope > ol > li")).map(function (li) {
+          var a = li.querySelector(":scope > a");
+          return {
+            li: li, a: a, el: doc.getElementById(a.getAttribute("href").slice(1)),
+            subs: [].slice.call(li.querySelectorAll(".x-sub a")).map(function (s) { return { a: s, el: doc.getElementById(s.getAttribute("href").slice(1)) }; })
+          };
+        });
+        var lastKey = "";
+        function spy() {
+          var line = mobile.matches ? 110 : 90, cur = null, sub = null;
+          tops.forEach(function (t) { if (t.el && t.el.getBoundingClientRect().top <= line) cur = t; });
+          if (cur) cur.subs.forEach(function (s) { if (s.el && s.el.getBoundingClientRect().top <= line) sub = s; });
+          var key = (cur ? cur.a.getAttribute("href") : "") + (sub ? sub.a.getAttribute("href") : "");
+          if (key === lastKey) return;
+          lastKey = key;
+          tops.forEach(function (t) {
+            var on = t === cur;
+            t.li.classList.toggle("is-open", on);
+            if (on) t.a.setAttribute("aria-current", "true"); else t.a.removeAttribute("aria-current");
+            t.subs.forEach(function (s) { if (s === sub) s.a.setAttribute("aria-current", "true"); else s.a.removeAttribute("aria-current"); });
+          });
+          now.textContent = cur ? (sub ? sub.a.textContent : cur.a.textContent) : "出海指南 · 2026 版";
+          if (cur && !mobile.matches) {
+            var a = sub ? sub.a : cur.a, r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+            if (r.top < tr.top + 60 || r.bottom > tr.bottom - 20) toc.scrollTop += r.top - tr.top - tr.height / 3;
+          }
+        }
+        var ticking = false;
+        function onScroll() {
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(function () {
+            spy();
+            topBtn.classList.toggle("is-shown", window.scrollY > 900);
+            ticking = false;
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () { lastKey = "~"; onScroll(); }, { passive: true });
+        onScroll();
+
+        /* checklists, in memory only */
+        [].slice.call(doc.querySelectorAll(".x-checks")).forEach(function (list) {
+          var boxes = [].slice.call(list.querySelectorAll("input[type=checkbox]"));
+          var head = list.previousElementSibling, chip = head && head.querySelector(".chip");
+          function update() {
+            var done = 0;
+            boxes.forEach(function (b) { b.closest("li").classList.toggle("is-done", b.checked); if (b.checked) done++; });
+            if (chip) { chip.textContent = "已完成 " + done + " / " + boxes.length; chip.classList.toggle("chip--solid", done === boxes.length); }
+          }
+          list.addEventListener("change", update);
+          update();
+        });
+      })();
+    </script>
+  </body>
+</html>
